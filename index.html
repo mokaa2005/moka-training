@@ -121,6 +121,68 @@
   .src a{color:var(--cyan);word-break:break-all}
   a{color:var(--cyan)}
   .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px}
+  /* ===== WORKOUT LOG ===== */
+  .log-sec{border:1.5px solid var(--violet)}
+  .log-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:14px 0 6px}
+  .log-day-btn{
+    background:var(--card2);border:1.5px solid var(--line);border-radius:14px;
+    color:var(--txt);padding:10px 6px;font-family:inherit;font-size:.92rem;font-weight:700;
+    cursor:pointer;line-height:1.6;
+  }
+  .log-day-btn small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+  .log-day-btn.active{background:linear-gradient(135deg,var(--violet2),rgba(47,214,200,.35));border-color:var(--cyan);color:#fff}
+  .log-day-btn.active small{color:#e6e2ff}
+  .log-date{color:var(--muted);font-size:.92rem;margin:8px 0 14px}
+  .log-ex{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .log-ex-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+  .log-ex-head .nm{font-weight:800;font-size:1rem}
+  .log-ex-head .sch{font-weight:800;color:var(--cyan)}
+  .log-last{color:var(--amber);font-size:.88rem;margin:2px 0 8px}
+  .log-last:empty{display:none}
+  .set-head,.set-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 38px;gap:6px;align-items:center}
+  .set-head{color:var(--muted);font-size:.75rem;text-align:center;margin-bottom:4px}
+  .set-row{margin-bottom:6px}
+  .set-row .sn{color:var(--muted);font-weight:700;text-align:center;font-size:.9rem}
+  .set-row input{
+    width:100%;min-width:0;background:#12102a;border:1px solid var(--line);border-radius:10px;
+    color:var(--txt);padding:9px 4px;font-size:16px;text-align:center;direction:ltr;
+    font-variant-numeric:tabular-nums;font-family:inherit;
+  }
+  .set-row input:focus{outline:none;border-color:var(--cyan)}
+  .set-row.is-done input{border-color:var(--lime)}
+  .done-btn{
+    width:38px;height:40px;border-radius:10px;border:1.5px solid var(--line);
+    background:transparent;color:var(--muted);font-size:1.05rem;cursor:pointer;font-family:inherit;padding:0;
+  }
+  .done-btn.on{background:var(--lime);border-color:var(--lime);color:#16260a;font-weight:900}
+  .log-ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .mini-btn{
+    background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);
+    padding:6px 12px;font-family:inherit;font-size:.85rem;cursor:pointer;
+  }
+  .mini-btn:active{border-color:var(--cyan);color:var(--cyan)}
+  .hist-panel{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:.88rem}
+  .hist-panel.open{display:block}
+  .hist-panel .hrow{color:var(--muted);margin-bottom:4px}
+  .hist-panel .hrow b{color:var(--txt)}
+  .btn{
+    display:inline-block;border:none;border-radius:14px;cursor:pointer;font-family:inherit;
+    font-weight:800;font-size:1rem;padding:13px 20px;color:#fff;
+    background:linear-gradient(135deg,var(--violet2),#4f46c8);
+    box-shadow:0 8px 22px rgba(109,93,240,.35);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:var(--card2);border:1.5px solid var(--line);color:var(--txt);box-shadow:none;font-size:.92rem;padding:11px 16px}
+  .log-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .log-actions .row{display:flex;flex-wrap:wrap;gap:8px}
+  .log-status{display:none;border-radius:12px;padding:10px 14px;font-size:.92rem;margin-top:12px}
+  .log-status.show{display:block}
+  .log-status.ok{background:rgba(168,224,99,.14);border:1px solid var(--lime);color:var(--lime)}
+  .log-status.err{background:rgba(255,122,107,.14);border:1px solid var(--coral);color:var(--coral)}
+  .sess-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .sess-item{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
+  .sess-item .del{background:transparent;border:1px solid var(--coral);color:var(--coral);border-radius:8px;padding:4px 10px;font-family:inherit;font-size:.8rem;cursor:pointer}
+  .log-empty{color:var(--muted);font-size:.92rem}
   @media (max-width:560px){
     section{padding:18px 14px}
     .ex{grid-template-columns:1fr}
@@ -187,6 +249,29 @@
       <div class="day rest"><div class="d">جمعه</div><div class="t">استراحت کامل</div><div class="time">—</div></div>
     </div>
     <p style="margin-top:12px">اگر یک هفته فقط <span class="num">4</span> جلسه رسیدی، روز پنجشنبه (سرشانه + بازو) حذف می‌شود و نشر جانب و بازو به انتهای روزهای بالاتنه منتقل می‌شود؛ روزهای اصلی هرگز حذف نمی‌شوند.</p>
+  </section>
+
+  <!-- ===== WORKOUT LOG ===== -->
+  <section class="log-sec" id="workout-log">
+    <h2>ثبت تمرین امروز</h2>
+    <p>روزت را انتخاب کن؛ حرکت‌های همان روز با ست و تکرار و <span class="num">RIR</span> برنامه می‌آیند. برای هر ست، وزنه (<span class="num">kg</span>) و تکراری که واقعاً زدی را وارد کن، <span class="num">RIR</span> رسیده اختیاری است و وقتی ست تمام شد تیکش را بزن. کنار هر حرکت، دفعه قبلت هم هست تا پیشرفت دوگانه را راحت اعمال کنی.</p>
+    <div class="log-days" id="logDays"></div>
+    <p class="log-date">تاریخ امروز: <span class="num" id="logToday"></span></p>
+    <div id="logExercises"></div>
+    <div class="log-actions">
+      <div class="row">
+        <button type="button" class="btn" id="logSaveBtn">ذخیره این جلسه</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn secondary" id="logDownloadBtn">دانلود بک‌آپ (JSON)</button>
+        <button type="button" class="btn secondary" id="logCopyBtn">کپی خلاصه برای موکا</button>
+        <button type="button" class="btn secondary" id="logRestoreBtn">بازیابی از بک‌آپ</button>
+        <input type="file" id="logRestoreFile" accept="application/json,.json" style="display:none" />
+      </div>
+    </div>
+    <div class="log-status" id="logStatus" role="status"></div>
+    <h3 style="margin-top:20px">جلسه‌های ذخیره‌شده</h3>
+    <div class="sess-list" id="logSessions"></div>
   </section>
 
   <!-- ===== UPPER A ===== -->
@@ -499,6 +584,406 @@
   <p class="foot">برنامه غذایی در صفحه‌ای جداگانه است؛ این صفحه فقط تمرین است.</p>
 
 </div>
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "moka-workout-log-v1";
+  var DRAFT_KEY = "moka-workout-draft-v1";
+
+  var PROGRAM = [
+    { id:"day1", label:"بالاتنه A", sub:"روز ۱", exercises:[
+      { id:"d1e1", name:"پرس بالا سینه دمبل یا هالتر", sets:4, scheme:"4×6-8", rir:"RIR 2" },
+      { id:"d1e2", name:"لت پول‌دان دست باز (یا بارفیکس کمکی)", sets:4, scheme:"4×8-10", rir:"RIR 2" },
+      { id:"d1e3", name:"پارویی سینه‌تکیه (چست‌ساپورتد رو)", sets:3, scheme:"3×10-12", rir:"RIR 2" },
+      { id:"d1e4", name:"پرس سینه دستگاه یا فلای کابل", sets:3, scheme:"3×10-12", rir:"RIR 1" },
+      { id:"d1e5", name:"نشر جانب کابل یا دمبل", sets:4, scheme:"4×12-20", rir:"RIR 1" },
+      { id:"d1e6", name:"پشت بازو سیم‌کش (پوش‌دان)", sets:3, scheme:"3×10-14", rir:"RIR 1" }
+    ]},
+    { id:"day2", label:"پایین‌تنه A", sub:"روز ۲", exercises:[
+      { id:"d2e1", name:"پرس پا 45 درجه", sets:4, scheme:"4×8-10", rir:"RIR 2" },
+      { id:"d2e2", name:"ددلیفت رومانیایی دمبل یا ترپ‌بار", sets:3, scheme:"3×6-8", rir:"RIR 3" },
+      { id:"d2e3", name:"جلو پا دستگاه", sets:3, scheme:"3×12-15", rir:"RIR 1" },
+      { id:"d2e4", name:"پشت پا خوابیده (لایینگ لگ کرل)", sets:3, scheme:"3×10-14", rir:"RIR 1" },
+      { id:"d2e5", name:"ساق ایستاده یا نشسته", sets:4, scheme:"4×10-15", rir:"RIR 1" }
+    ]},
+    { id:"day4", label:"بالاتنه B", sub:"روز ۴", exercises:[
+      { id:"d4e1", name:"بارفیکس یا لت پول‌دان دست جمع خنثی", sets:4, scheme:"4×6-10", rir:"RIR 2" },
+      { id:"d4e2", name:"پرس سینه هالتر یا دمبل (تخت)", sets:4, scheme:"4×6-8", rir:"RIR 2" },
+      { id:"d4e3", name:"پارویی کابل نشسته یا پارویی دمبل تک‌دست", sets:3, scheme:"3×10-12", rir:"RIR 2" },
+      { id:"d4e4", name:"پول‌دان دست صاف (استریت‌آرم)", sets:3, scheme:"3×12-15", rir:"RIR 1" },
+      { id:"d4e5", name:"نشر جانب دمبل", sets:3, scheme:"3×12-20", rir:"RIR 1" },
+      { id:"d4e6", name:"جلو بازو دمبل یا هالتر EZ", sets:3, scheme:"3×8-12", rir:"RIR 1" }
+    ]},
+    { id:"day5", label:"پایین‌تنه B", sub:"روز ۵", exercises:[
+      { id:"d5e1", name:"اسکوات بلغاری (اسپلیت اسکوات)", sets:3, scheme:"3×8-10", rir:"RIR 2" },
+      { id:"d5e2", name:"هیپ تراست دستگاه یا هالتر", sets:3, scheme:"3×8-12", rir:"RIR 2" },
+      { id:"d5e3", name:"هک اسکوات یا پرس پا تک‌پا", sets:3, scheme:"3×10-12", rir:"RIR 2" },
+      { id:"d5e4", name:"پشت پا نشسته (سیتد لگ کرل)", sets:3, scheme:"3×12-15", rir:"RIR 1" },
+      { id:"d5e5", name:"ساق روی پرس پا", sets:3, scheme:"3×12-18", rir:"RIR 1" }
+    ]},
+    { id:"day6", label:"سرشانه + بازو + شکم", sub:"روز ۶", exercises:[
+      { id:"d6e1", name:"نشر جانب کابل (از پشت بدن)", sets:4, scheme:"4×12-20", rir:"RIR 1" },
+      { id:"d6e2", name:"نشر خم یا فلای معکوس دستگاه", sets:3, scheme:"3×12-18", rir:"RIR 1" },
+      { id:"d6e3", name:"فیس پول", sets:3, scheme:"3×12-15", rir:"RIR 2" },
+      { id:"d6e4", name:"جلو بازو کابل + پشت بازو طناب (سوپرست)", sets:3, scheme:"3×10-14", rir:"RIR 1" },
+      { id:"d6e5", name:"کرانچ کابل", sets:3, scheme:"3×10-15", rir:"RIR 1" },
+      { id:"d6e6", name:"بالا آوردن پا خوابیده یا آویزان", sets:3, scheme:"3×10-15", rir:"RIR 1" }
+    ]}
+  ];
+
+  function todayStr(){
+    var d = new Date();
+    var m = d.getMonth()+1, day = d.getDate();
+    return d.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (day<10?"0":"") + day;
+  }
+  function loadSessions(){
+    try{ var raw = localStorage.getItem(LS_KEY); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
+    catch(e){ return []; }
+  }
+  function storeSessions(arr){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }catch(e){}
+  }
+  function loadDrafts(){
+    try{ var raw = localStorage.getItem(DRAFT_KEY); var o = raw ? JSON.parse(raw) : {}; return (o && typeof o==="object") ? o : {}; }
+    catch(e){ return {}; }
+  }
+  function storeDrafts(o){
+    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function blankSet(){ return { w:"", r:"", rir:"", done:false }; }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function fmt(n){ return (Math.round(n*10)/10).toString(); }
+  function setFilled(s){ return s && (num(s.w)>0 || num(s.r)>0); }
+  function topSet(sets){
+    var best = null;
+    for(var i=0;i<sets.length;i++){ var s=sets[i]; if(!setFilled(s)) continue;
+      if(!best || num(s.w)>num(best.w) || (num(s.w)===num(best.w) && num(s.r)>num(best.r))) best = s; }
+    return best;
+  }
+  function volume(sets){ var v=0; for(var i=0;i<sets.length;i++){ if(setFilled(sets[i])) v += num(sets[i].w)*num(sets[i].r); } return v; }
+  function setsSummary(sets){
+    var parts=[];
+    for(var i=0;i<sets.length;i++){ var s=sets[i]; if(setFilled(s)) parts.push(fmt(num(s.w))+"×"+fmt(num(s.r))); }
+    return parts.join(", ");
+  }
+  function findExerciseEntry(session, exId){
+    for(var i=0;i<session.exercises.length;i++){ if(session.exercises[i].id===exId) return session.exercises[i]; }
+    return null;
+  }
+  function sessionsForExercise(exId){
+    var out=[];
+    var all = loadSessions();
+    for(var i=0;i<all.length;i++){
+      var e = findExerciseEntry(all[i], exId);
+      if(e && e.sets.some(setFilled)) out.push({ date: all[i].date, sets: e.sets });
+    }
+    out.sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+    return out;
+  }
+
+  var currentDayId = PROGRAM[0].id;
+  var drafts = loadDrafts();
+  var current = null; // { exId: [sets] }
+
+  function dayById(id){ for(var i=0;i<PROGRAM.length;i++) if(PROGRAM[i].id===id) return PROGRAM[i]; return PROGRAM[0]; }
+
+  function initCurrent(){
+    var day = dayById(currentDayId);
+    var saved = drafts[currentDayId];
+    current = {};
+    day.exercises.forEach(function(ex){
+      var arr = (saved && Array.isArray(saved[ex.id]) && saved[ex.id].length) ? saved[ex.id] : null;
+      if(arr){ current[ex.id] = arr.map(function(s){ return { w:s.w||"", r:s.r||"", rir:s.rir||"", done:!!s.done }; }); }
+      else { current[ex.id] = []; for(var i=0;i<ex.sets;i++) current[ex.id].push(blankSet()); }
+    });
+  }
+  function persistDraft(){ drafts[currentDayId] = current; storeDrafts(drafts); }
+
+  var daysEl = document.getElementById("logDays");
+  var exEl = document.getElementById("logExercises");
+  var statusEl = document.getElementById("logStatus");
+  document.getElementById("logToday").textContent = todayStr();
+
+  function showStatus(msg, ok){
+    statusEl.textContent = msg;
+    statusEl.className = "log-status show " + (ok ? "ok" : "err");
+  }
+
+  function renderDays(){
+    daysEl.innerHTML = "";
+    PROGRAM.forEach(function(day){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "log-day-btn" + (day.id===currentDayId ? " active" : "");
+      var small = document.createElement("small");
+      small.textContent = day.sub;
+      b.appendChild(small);
+      b.appendChild(document.createTextNode(day.label));
+      b.addEventListener("click", function(){
+        persistDraft();
+        currentDayId = day.id;
+        initCurrent();
+        renderDays();
+        renderExercises();
+      });
+      daysEl.appendChild(b);
+    });
+  }
+
+  function renderExercises(){
+    var day = dayById(currentDayId);
+    exEl.innerHTML = "";
+    day.exercises.forEach(function(ex){
+      var card = document.createElement("div");
+      card.className = "log-ex";
+
+      var head = document.createElement("div");
+      head.className = "log-ex-head";
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = ex.name;
+      var sch = document.createElement("span"); sch.className = "sch num"; sch.textContent = ex.scheme + " · " + ex.rir;
+      head.appendChild(nm); head.appendChild(sch);
+      card.appendChild(head);
+
+      var hist = sessionsForExercise(ex.id);
+      var lastEl = document.createElement("p");
+      lastEl.className = "log-last";
+      if(hist.length){
+        var t = topSet(hist[0].sets);
+        if(t) lastEl.innerHTML = "دفعه قبل (<span class='num'>" + hist[0].date + "</span>): بهترین ست <span class='num'>" + fmt(num(t.w)) + " kg × " + fmt(num(t.r)) + "</span> — همه ست‌ها: <span class='num'>" + setsSummary(hist[0].sets) + "</span>";
+      }
+      card.appendChild(lastEl);
+
+      var shead = document.createElement("div");
+      shead.className = "set-head";
+      ["ست","وزنه kg","تکرار","RIR","تمام"].forEach(function(t){ var s=document.createElement("span"); s.textContent=t; shead.appendChild(s); });
+      card.appendChild(shead);
+
+      var setsWrap = document.createElement("div");
+      function renderSets(){
+        setsWrap.innerHTML = "";
+        current[ex.id].forEach(function(s, idx){
+          var row = document.createElement("div");
+          row.className = "set-row" + (s.done ? " is-done" : "");
+          var sn = document.createElement("span"); sn.className = "sn num"; sn.textContent = (idx+1).toString();
+          row.appendChild(sn);
+          [["w","decimal"],["r","numeric"],["rir","decimal"]].forEach(function(f){
+            var inp = document.createElement("input");
+            inp.type = "text";
+            inp.inputMode = f[1];
+            inp.autocomplete = "off";
+            inp.value = s[f[0]];
+            inp.setAttribute("aria-label", f[0]==="w" ? "وزنه ست " + (idx+1) : (f[0]==="r" ? "تکرار ست " + (idx+1) : "RIR ست " + (idx+1)));
+            inp.addEventListener("input", function(){
+              s[f[0]] = inp.value.replace(/[^0-9.]/g,"");
+              if(inp.value !== s[f[0]]) inp.value = s[f[0]];
+              persistDraft();
+            });
+            row.appendChild(inp);
+          });
+          var db = document.createElement("button");
+          db.type = "button";
+          db.className = "done-btn" + (s.done ? " on" : "");
+          db.textContent = "✓";
+          db.setAttribute("aria-label", "علامت تمام شدن ست " + (idx+1));
+          db.addEventListener("click", function(){
+            s.done = !s.done;
+            row.className = "set-row" + (s.done ? " is-done" : "");
+            db.className = "done-btn" + (s.done ? " on" : "");
+            persistDraft();
+          });
+          row.appendChild(db);
+          setsWrap.appendChild(row);
+        });
+      }
+      renderSets();
+      card.appendChild(setsWrap);
+
+      var actions = document.createElement("div");
+      actions.className = "log-ex-actions";
+      var addBtn = document.createElement("button");
+      addBtn.type = "button"; addBtn.className = "mini-btn"; addBtn.textContent = "+ ست اضافه";
+      addBtn.addEventListener("click", function(){ current[ex.id].push(blankSet()); persistDraft(); renderSets(); });
+      var delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "mini-btn"; delBtn.textContent = "− حذف ست آخر";
+      delBtn.addEventListener("click", function(){ if(current[ex.id].length>1){ current[ex.id].pop(); persistDraft(); renderSets(); } });
+      var histBtn = document.createElement("button");
+      histBtn.type = "button"; histBtn.className = "mini-btn"; histBtn.textContent = "تاریخچه این حرکت";
+      actions.appendChild(addBtn); actions.appendChild(delBtn); actions.appendChild(histBtn);
+      card.appendChild(actions);
+
+      var panel = document.createElement("div");
+      panel.className = "hist-panel";
+      if(hist.length){
+        hist.slice(0,5).forEach(function(h){
+          var r = document.createElement("div");
+          r.className = "hrow";
+          var t2 = topSet(h.sets);
+          r.innerHTML = "<span class='num'>" + h.date + "</span> — بهترین ست: <b class='num'>" + (t2 ? fmt(num(t2.w)) + " kg × " + fmt(num(t2.r)) : "—") + "</b> · حجم: <span class='num'>" + fmt(volume(h.sets)) + " kg</span><br><span class='num'>" + setsSummary(h.sets) + "</span>";
+          panel.appendChild(r);
+        });
+      } else {
+        var er = document.createElement("div");
+        er.className = "hrow"; er.textContent = "هنوز سابقه‌ای برای این حرکت ثبت نشده است.";
+        panel.appendChild(er);
+      }
+      histBtn.addEventListener("click", function(){ panel.className = panel.className.indexOf("open")>=0 ? "hist-panel" : "hist-panel open"; });
+      card.appendChild(panel);
+
+      exEl.appendChild(card);
+    });
+  }
+
+  function renderSessionsList(){
+    var wrap = document.getElementById("logSessions");
+    var all = loadSessions().slice().sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+    wrap.innerHTML = "";
+    if(!all.length){
+      var p = document.createElement("p"); p.className = "log-empty"; p.textContent = "هنوز جلسه‌ای ذخیره نشده است. اولین جلسه‌ات را که ثبت و ذخیره کنی، اینجا می‌آید.";
+      wrap.appendChild(p); return;
+    }
+    all.slice(0,20).forEach(function(sess){
+      var item = document.createElement("div");
+      item.className = "sess-item";
+      var info = document.createElement("span");
+      var doneCount = 0;
+      sess.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(setFilled(s)) doneCount++; }); });
+      info.innerHTML = "<span class='num'>" + sess.date + "</span> — <b>" + sess.dayLabel + "</b> · <span class='num'>" + sess.exercises.length + "</span> حرکت · <span class='num'>" + doneCount + "</span> ست ثبت‌شده";
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "حذف";
+      del.addEventListener("click", function(){
+        var arr = loadSessions().filter(function(x){ return x.id !== sess.id; });
+        storeSessions(arr);
+        renderSessionsList(); renderExercises();
+        showStatus("جلسه " + sess.date + " حذف شد.", true);
+      });
+      item.appendChild(info); item.appendChild(del);
+      wrap.appendChild(item);
+    });
+  }
+
+  document.getElementById("logSaveBtn").addEventListener("click", function(){
+    var day = dayById(currentDayId);
+    var exs = [];
+    day.exercises.forEach(function(ex){
+      var sets = current[ex.id].filter(setFilled).map(function(s){
+        return { w: num(s.w), r: num(s.r), rir: s.rir==="" ? null : num(s.rir), done: !!s.done };
+      });
+      if(sets.length) exs.push({ id: ex.id, name: ex.name, scheme: ex.scheme, rir: ex.rir, sets: sets });
+    });
+    if(!exs.length){ showStatus("هنوز هیچ ستی وارد نکرده‌ای؛ اول وزنه و تکرار حداقل یک ست را بنویس.", false); return; }
+    var sess = {
+      id: "s" + Date.now().toString(36),
+      date: todayStr(),
+      dayId: day.id,
+      dayLabel: day.sub + " — " + day.label,
+      exercises: exs
+    };
+    var all = loadSessions();
+    all.push(sess);
+    storeSessions(all);
+    delete drafts[currentDayId];
+    storeDrafts(drafts);
+    initCurrent();
+    renderExercises();
+    renderSessionsList();
+    showStatus("جلسه امروز (" + sess.date + ") ذخیره شد. دفعه بعد که همین روز را انتخاب کنی، عددهای امروزت کنار هر حرکت می‌آید.", true);
+    window.scrollTo({ top: document.getElementById("workout-log").offsetTop, behavior: "smooth" });
+  });
+
+  document.getElementById("logDownloadBtn").addEventListener("click", function(){
+    var all = loadSessions();
+    if(!all.length){ showStatus("هنوز جلسه‌ای ذخیره نشده که بک‌آپ بگیری.", false); return; }
+    var payload = { app: "moka-training-log", version: 1, exportedAt: new Date().toISOString(), sessions: all };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "moka-workout-log-" + todayStr() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showStatus("بک‌آپ دانلود شد: " + all.length + " جلسه داخل فایل است.", true);
+  });
+
+  function buildSummary(){
+    var all = loadSessions().slice().sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if(!all.length) return "";
+    var lines = ["گزارش تمرین موکا", "تعداد جلسه: " + all.length, ""];
+    all.forEach(function(sess){
+      lines.push(sess.date + " — " + sess.dayLabel);
+      sess.exercises.forEach(function(e){
+        var t = topSet(e.sets.map(function(s){ return { w:s.w, r:s.r }; }));
+        var topTxt = t ? fmt(num(t.w)) + " kg × " + fmt(num(t.r)) : "—";
+        lines.push("  • " + e.name + " (" + e.scheme + "): بهترین ست " + topTxt + " | حجم کل: " + fmt(volume(e.sets)) + " kg | ست‌ها: " + setsSummary(e.sets));
+      });
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  document.getElementById("logCopyBtn").addEventListener("click", function(){
+    var txt = buildSummary();
+    if(!txt){ showStatus("هنوز جلسه‌ای ذخیره نشده که خلاصه بسازی.", false); return; }
+    function done(){ showStatus("خلاصه کپی شد؛ همینجا تو چت پیستش کن تا تحلیل کنم.", true); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ showStatus("کپی خودکار نشد؛ از دکمه دانلود بک‌آپ استفاده کن و فایل را بفرست.", false); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  var fileInput = document.getElementById("logRestoreFile");
+  document.getElementById("logRestoreBtn").addEventListener("click", function(){ fileInput.click(); });
+  fileInput.addEventListener("change", function(){
+    var file = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        var incoming = Array.isArray(data) ? data : data.sessions;
+        if(!Array.isArray(incoming)) throw new Error("bad format");
+        var valid = incoming.filter(function(s){
+          return s && typeof s.date === "string" && Array.isArray(s.exercises);
+        }).map(function(s){
+          return {
+            id: s.id || ("s" + Math.random().toString(36).slice(2,10)),
+            date: s.date,
+            dayId: s.dayId || "",
+            dayLabel: s.dayLabel || "",
+            exercises: s.exercises
+          };
+        });
+        if(!valid.length) throw new Error("empty");
+        var all = loadSessions();
+        var ids = {};
+        all.forEach(function(s){ ids[s.id] = true; });
+        var added = 0;
+        valid.forEach(function(s){ if(!ids[s.id]){ all.push(s); ids[s.id] = true; added++; } });
+        storeSessions(all);
+        renderSessionsList(); renderExercises();
+        showStatus("بازیابی انجام شد: " + added + " جلسه جدید به سابقه اضافه شد (جلسه‌های تکراری دوباره اضافه نشدند).", true);
+      }catch(e){
+        showStatus("این فایل بک‌آپ معتبر نیست؛ همان فایلی را انتخاب کن که با دکمه دانلود بک‌آپ گرفته بودی.", false);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  initCurrent();
+  renderDays();
+  renderExercises();
+  renderSessionsList();
+})();
+</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
 </html>
