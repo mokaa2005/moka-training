@@ -1,0 +1,27 @@
+{
+  "name": "برنامه تمرینی موکا",
+  "short_name": "تمرین موکا",
+  "description": "برنامه تمرینی موکا — اسپلیت ۵ روزه V-شکل با برگشت امن اسکوات و ددلیفت",
+  "start_url": "./index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b0b1e",
+  "theme_color": "#00e5ff",
+  "lang": "fa",
+  "dir": "rtl",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

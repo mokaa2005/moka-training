@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#00e5ff" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="تمرین موکا" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+
+<title>برنامه تمرینی موکا</title>
+<style>
+  :root{
+    --bg:#0d0b1e;
+    --bg2:#14102e;
+    --card:#1a1638;
+    --card2:#211b47;
+    --line:#322a63;
+    --txt:#f2efff;
+    --muted:#b6aede;
+    --violet:#8b7cf6;
+    --violet2:#6d5df0;
+    --cyan:#2fd6c8;
+    --amber:#ffb84d;
+    --coral:#ff7a6b;
+    --lime:#a8e063;
+    --pink:#f27bb5;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -80px, rgba(109,93,240,.35), transparent 60%),
+      radial-gradient(700px 420px at 5% 220px, rgba(47,214,200,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    color:var(--txt);
+    line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wrap{max-width:1060px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 6px;line-height:1.4}
+  h2{font-size:clamp(1.25rem,3.6vw,1.6rem);margin:0 0 12px;line-height:1.5}
+  h3{font-size:1.08rem;margin:0 0 8px}
+  p{margin:0 0 10px}
+  .sub{color:var(--muted);font-size:1rem}
+  .hero{
+    background:linear-gradient(135deg,rgba(109,93,240,.32),rgba(47,214,200,.12) 55%,rgba(242,123,181,.14));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:26px 22px;
+    margin-bottom:18px;
+    box-shadow:0 18px 44px rgba(0,0,0,.35);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    background:rgba(13,11,30,.55);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:.92rem;color:var(--txt);
+  }
+  .chip b{color:var(--cyan)}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    margin-bottom:18px;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+  .rir-box{
+    background:linear-gradient(135deg,rgba(255,184,77,.16),rgba(255,122,107,.10));
+    border:1.5px solid var(--amber);
+  }
+  .rir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .rir-cell{background:rgba(13,11,30,.5);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .rir-cell .big{font-size:1.35rem;font-weight:800;color:var(--amber)}
+  .example{background:rgba(47,214,200,.10);border:1px dashed var(--cyan);border-radius:14px;padding:12px 16px}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+  .day{
+    background:var(--card2);border:1px solid var(--line);border-radius:14px;
+    padding:12px;text-align:center;
+  }
+  .day .d{color:var(--muted);font-size:.85rem}
+  .day .t{font-weight:700;font-size:.98rem}
+  .day.rest{opacity:.62;border-style:dashed}
+  .day .time{color:var(--cyan);font-size:.85rem}
+  .exlist{display:flex;flex-direction:column;gap:10px}
+  .ex{
+    display:grid;grid-template-columns:1fr auto;gap:4px 14px;
+    background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+  }
+  .ex .name{font-weight:700}
+  .ex .scheme{font-weight:800;color:var(--cyan);font-size:1.05rem;text-align:left}
+  .ex .meta{grid-column:1/-1;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .ex .meta b{color:var(--amber);font-weight:700}
+  .tag{display:inline-block;border-radius:8px;padding:1px 10px;font-size:.8rem;font-weight:700}
+  .tag.pri{background:rgba(242,123,181,.18);color:var(--pink);border:1px solid var(--pink)}
+  .tag.back{background:rgba(168,224,99,.14);color:var(--lime);border:1px solid var(--lime)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:top}
+  th{color:var(--cyan);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .stage{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stage .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--violet2);color:#fff;font-weight:800;margin-bottom:8px}
+  ul{margin:6px 0 10px;padding-inline-start:20px}
+  li{margin-bottom:6px}
+  .warn{border:1.5px solid var(--coral);background:linear-gradient(135deg,rgba(255,122,107,.14),rgba(255,122,107,.05))}
+  .warn h2{color:var(--coral)}
+  .ok{border-color:var(--lime)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src a{color:var(--cyan);word-break:break-all}
+  a{color:var(--cyan)}
+  .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px}
+  @media (max-width:560px){
+    section{padding:18px 14px}
+    .ex{grid-template-columns:1fr}
+    .ex .scheme{text-align:right}
+    th,td{padding:8px 5px;font-size:.88rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <h1>برنامه تمرینی موکا</h1>
+    <p class="sub">برنامه <span class="num">5</span> روزه بالاتنه / پایین‌تنه با تمرکز روی فرم V: لت پهن، بالای سینه و سرشانه جانبی — ساخته‌شده برای پر کردن پوست شل با عضله، بدون فشار خطرناک روی کمر.</p>
+    <div class="chips">
+      <span class="chip">وزن فعلی: <b><span class="num">63 kg</span></b></span>
+      <span class="chip">قد: <b><span class="num">164 cm</span></b></span>
+      <span class="chip">سابقه تمرین: <b><span class="num">3.5</span> سال</b></span>
+      <span class="chip">ساعت تمرین: <b><span class="num">12:00</span> تا <span class="num">13:30</span></b></span>
+      <span class="chip">هدف وزنی: <b><span class="num">+0.15</span> تا <span class="num">0.25 kg</span> در هفته</b></span>
+    </div>
+  </header>
+
+  <!-- ===== RIR EXPLAINER ===== -->
+  <section class="rir-box" id="rir">
+    <h2>RIR یعنی چی؟</h2>
+    <p><b>RIR</b> مخفف <span class="num" dir="ltr">Reps in Reserve</span> است؛ یعنی <b>«تکرار ذخیره»</b> — تعداد تکراری که وقتی ست را تمام می‌کنی، هنوز <b>می‌توانستی</b> انجام بدهی ولی ندادی. به زبان ساده: چند تکرار دیگر در توانت مانده بود تا به ناتوانی کامل برسی؟</p>
+    <div class="rir-grid">
+      <div class="rir-cell">
+        <div class="big"><span class="num">RIR 2</span></div>
+        <p>ست را <span class="num">2</span> تکرار قبل از ناتوانی قطع می‌کنی؛ یعنی <span class="num">2</span> تکرار دیگر در توانت بود.</p>
+      </div>
+      <div class="rir-cell">
+        <div class="big"><span class="num">RIR 1</span></div>
+        <p>فقط <span class="num">1</span> تکرار دیگر می‌توانستی بزنی. ست خیلی سخت است، ولی هنوز به ناتوانی نرسیدی.</p>
+      </div>
+      <div class="rir-cell">
+        <div class="big"><span class="num">RIR 0</span></div>
+        <p>ناتوانی کامل؛ حتی <span class="num">1</span> تکرار دیگر هم نمی‌توانستی بزنی. فقط برای حرکت‌های امن و تک‌مفصلی، نه حرکت‌های سنگین کمر.</p>
+      </div>
+      <div class="rir-cell">
+        <div class="big"><span class="num">RIR 3</span></div>
+        <p><span class="num">3</span> تکرار در ذخیره داری؛ شدت متوسط. برای برگشت مرحله‌ای اسکوات و ددلیفت با سابقه دیسک، سقف شدت همین‌جاست.</p>
+      </div>
+    </div>
+    <div class="example">
+      <b>مثال:</b> اگر در پرس سینه <span class="num">8</span> تکرار با <span class="num">RIR 2</span> (تکرار ذخیره) بزنی، یعنی اگر ادامه می‌دادی، دقیقاً <span class="num">10</span> تکرار می‌توانستی بزنی و تکرار <span class="num">11</span> دیگر بالا نمی‌آمد. پس وزنه را طوری انتخاب کن که ست روی تکرار <span class="num">8</span> تمام شود، ولی حس کنی <span class="num">2</span> تای دیگر هم در توانت هست.
+    </div>
+    <p style="margin-top:12px">قانون کلی این برنامه: حرکت‌های اصلی و چندمفصلی با <span class="num">RIR 2</span> تا <span class="num">3</span>، حرکت‌های تک‌مفصلی (مثل جلو بازو و نشر جانب) با <span class="num">RIR 1</span> تا <span class="num">2</span>. هیچ حرکت سنگینی که کمر را درگیر می‌کند تا ناتوانی (<span class="num">RIR 0</span>) نمی‌رود.</p>
+  </section>
+
+  <!-- ===== WEEKLY SCHEDULE ===== -->
+  <section>
+    <h2>برنامه هفته</h2>
+    <p>تمرین ساعت <span class="num">12:00</span> ظهر است؛ بیداری ساعت <span class="num">11:00</span> و سرکار از <span class="num">16:00</span> تا <span class="num">23:00</span>، پس هر جلسه باید حداکثر تا <span class="num">13:30</span> تمام شود. عضله‌های اولویت‌دار (لت، بالای سینه، سرشانه جانبی) اول جلسه و <span class="num">2</span> بار در هفته تمرین می‌شوند.</p>
+    <div class="days">
+      <div class="day"><div class="d">شنبه</div><div class="t">بالاتنه A</div><div class="time"><span class="num">12:00</span></div></div>
+      <div class="day"><div class="d">یکشنبه</div><div class="t">پایین‌تنه A</div><div class="time"><span class="num">12:00</span></div></div>
+      <div class="day rest"><div class="d">دوشنبه</div><div class="t">استراحت</div><div class="time">پیاده‌روی سبک</div></div>
+      <div class="day"><div class="d">سه‌شنبه</div><div class="t">بالاتنه B</div><div class="time"><span class="num">12:00</span></div></div>
+      <div class="day"><div class="d">چهارشنبه</div><div class="t">پایین‌تنه B</div><div class="time"><span class="num">12:00</span></div></div>
+      <div class="day"><div class="d">پنجشنبه</div><div class="t">سرشانه + بازو + شکم</div><div class="time"><span class="num">12:00</span></div></div>
+      <div class="day rest"><div class="d">جمعه</div><div class="t">استراحت کامل</div><div class="time">—</div></div>
+    </div>
+    <p style="margin-top:12px">اگر یک هفته فقط <span class="num">4</span> جلسه رسیدی، روز پنجشنبه (سرشانه + بازو) حذف می‌شود و نشر جانب و بازو به انتهای روزهای بالاتنه منتقل می‌شود؛ روزهای اصلی هرگز حذف نمی‌شوند.</p>
+  </section>
+
+  <!-- ===== UPPER A ===== -->
+  <section>
+    <h2>روز <span class="num">1</span> — بالاتنه A (تمرکز: بالای سینه)</h2>
+    <div class="exlist">
+      <div class="ex">
+        <span class="name">پرس بالا سینه دمبل یا هالتر (زاویه <span class="num">30</span> تا <span class="num">45</span> درجه) <span class="tag pri">اولویت</span></span>
+        <span class="scheme"><span class="num">4×6-8</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">120 s</span></b></span><span>اول جلسه، وقتی سرحالی. زاویه بالاتر از <span class="num">45</span> درجه نرود؛ آنجا دیگر پرس سرشانه می‌شود.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">لت پول‌دان دست باز (یا بارفیکس کمکی)</span>
+        <span class="scheme"><span class="num">4×8-10</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>در بالاترین نقطه کشش کامل لت را حس کن؛ کشش در طول بلند، موتور اصلی پهن‌شدن لت است.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پارویی سینه‌تکیه (چست‌ساپورتد رو)</span>
+        <span class="scheme"><span class="num">3×10-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>سینه روی پد می‌ماند؛ فشار از کمر گرفته می‌شود و برای سابقه دیسک امن‌تر است.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پرس سینه دستگاه یا فلای کابل</span>
+        <span class="scheme"><span class="num">3×10-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">75 s</span></b></span><span>نیمه دوم دامنه را آرام و کنترل‌شده برگردان.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">نشر جانب کابل یا دمبل <span class="tag pri">اولویت</span></span>
+        <span class="scheme"><span class="num">4×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>بدون تاب دادن بدن؛ پایین‌آوردن آرام. پرس‌ها به‌تنهایی سرشانه جانبی را نمی‌سازند، این حرکت حذف‌شدنی نیست.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پشت بازو سیم‌کش (پوش‌دان)</span>
+        <span class="scheme"><span class="num">3×10-14</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>آرنج ثابت کنار بدن.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOWER A ===== -->
+  <section>
+    <h2>روز <span class="num">2</span> — پایین‌تنه A (تمرکز: چهارسر + برگشت مرحله‌ای هیپ‌هینج)</h2>
+    <div class="exlist">
+      <div class="ex">
+        <span class="name">پرس پا <span class="num">45</span> درجه</span>
+        <span class="scheme"><span class="num">4×8-10</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">120 s</span></b></span><span>عمق را همان‌جا قطع کن که لگن شروع به چرخیدن و جداشدن کمر از پد می‌کند؛ این مهم‌ترین قانون پرس پا برای کمر توست.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">ددلیفت رومانیایی دمبل یا ترپ‌بار <span class="tag back">برگشت مرحله‌ای</span></span>
+        <span class="scheme"><span class="num">3×6-8</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 3</span></b></span><span>استراحت: <b><span class="num">120 s</span></b></span><span>طبق مرحله‌ای که در بخش «برگشت اسکوات و ددلیفت» هستی. کمر خنثی، باسن به عقب، بدون گرد کردن کمر زیر بار.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">جلو پا دستگاه</span>
+        <span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">75 s</span></b></span><span>بالا <span class="num">1</span> ثانیه مکث و انقباض.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پشت پا خوابیده (لایینگ لگ کرل)</span>
+        <span class="scheme"><span class="num">3×10-14</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">75 s</span></b></span><span>باسن روی پد بماند.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">ساق ایستاده یا نشسته</span>
+        <span class="scheme"><span class="num">4×10-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>در پایین‌ترین نقطه کشش کامل، <span class="num">1</span> ثانیه مکث.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UPPER B ===== -->
+  <section>
+    <h2>روز <span class="num">4</span> — بالاتنه B (تمرکز: پهنای لت)</h2>
+    <div class="exlist">
+      <div class="ex">
+        <span class="name">بارفیکس یا لت پول‌دان دست جمع خنثی <span class="tag pri">اولویت</span></span>
+        <span class="scheme"><span class="num">4×6-10</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">120 s</span></b></span><span>اول جلسه. اگر بارفیکس کامل سخت است، از دستگاه کمکی استفاده کن و عدد کمکی را هر هفته یادداشت کن.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پرس سینه هالتر یا دمبل (تخت)</span>
+        <span class="scheme"><span class="num">4×6-8</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">120 s</span></b></span><span>ست تاپ (سنگین‌ترین ست) را حتماً در دفترچه ثبت کن؛ این یکی از عددهای قضاوت پیشرفت است.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پارویی کابل نشسته یا پارویی دمبل تک‌دست</span>
+        <span class="scheme"><span class="num">3×10-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>تنه ثابت؛ وزنه را با پشت بکش، نه با پرتاب بدن.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پول‌دان دست صاف (استریت‌آرم) — لت خالص</span>
+        <span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>جلو بازو از حرکت حذف می‌شود و لت به‌تنهایی کار می‌کند.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">نشر جانب دمبل <span class="tag pri">اولویت</span></span>
+        <span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>اگر شانه جلوتر از آرنج بالا بیاید، وزنه سنگین است.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">جلو بازو دمبل یا هالتر EZ</span>
+        <span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>پشت به دیوار بایست تا تاب خوردن حذف شود.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOWER B ===== -->
+  <section>
+    <h2>روز <span class="num">5</span> — پایین‌تنه B (تمرکز: تک‌پا + باسن)</h2>
+    <div class="exlist">
+      <div class="ex">
+        <span class="name">اسکوات بلغاری (اسپلیت اسکوات) <span class="tag back">برگشت مرحله‌ای</span></span>
+        <span class="scheme"><span class="num">3×8-10</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>هر پا جدا. بار نصف اسکوات دوپاست ولی فشار روی عضله کامل است و گشتاور روی کمر خیلی کمتر می‌شود.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">هیپ تراست دستگاه یا هالتر</span>
+        <span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>باسن قوی هم برای فرم لازم است، هم برای اصلاح لگن به جلو خم‌شده (پوسچر).</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">هک اسکوات یا پرس پا تک‌پا</span>
+        <span class="scheme"><span class="num">3×10-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">90 s</span></b></span><span>اگر هک اسکوات نداری، پرس پا معمولی با وزنه کمتر و تکرار بالاتر بزن.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">پشت پا نشسته (سیتد لگ کرل)</span>
+        <span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">75 s</span></b></span><span>برگشت وزنه آرام، حداقل <span class="num">2</span> ثانیه.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">ساق روی پرس پا</span>
+        <span class="scheme"><span class="num">3×12-18</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>زانو صاف، دامنه کامل.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAY 6 ===== -->
+  <section>
+    <h2>روز <span class="num">6</span> — سرشانه + بازو + شکم (روز حجم اضافه V)</h2>
+    <div class="exlist">
+      <div class="ex">
+        <span class="name">نشر جانب کابل (از پشت بدن) <span class="tag pri">اولویت</span></span>
+        <span class="scheme"><span class="num">4×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>این سومین جلسه نشر جانب هفته است؛ سرشانه جانبی از همین‌جا پهن می‌شود.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">نشر خم یا فلای معکوس دستگاه (سرشانه پشتی)</span>
+        <span class="scheme"><span class="num">3×12-18</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>هم فرم شانه را کامل می‌کند، هم بخشی از کار پوسچر است.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">فیس پول</span>
+        <span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>برای شانه‌های گرد و جلوآمده؛ طناب را به سمت پیشانی بکش و دست‌ها را بچرخان.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">جلو بازو کابل + پشت بازو طناب (سوپرست)</span>
+        <span class="scheme"><span class="num">3×10-14</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">75 s</span></b></span><span>دو حرکت پشت سر هم، بعد استراحت.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">کرانچ کابل</span>
+        <span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>شکم را مثل هر عضله‌ای با وزنه و پیشرفت تمرین بده.</span></span>
+      </div>
+      <div class="ex">
+        <span class="name">بالا آوردن پا خوابیده یا آویزان</span>
+        <span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>لگن را در انتهای حرکت کمی بچرخان تا پایین شکم درگیر شود؛ تاب نخور.</span></span>
+      </div>
+    </div>
+    <p style="margin-top:12px"><b>حقیقت شکم:</b> تمرین شکم چربی پایین شکم را آب نمی‌کند — کاهش چربی موضعی در پژوهش‌ها ثابت نشده است. کاری که تمرین شکم می‌کند این است: عضله شکم را ضخیم‌تر می‌کند تا در درصد چربی بالاتر هم دیده شود و میان‌تنه برای پوسچر و حرکت‌های سنگین قوی‌تر شود. دوز کافی: هفته‌ای <span class="num">2</span> تا <span class="num">3</span> جلسه، مجموعاً حدود <span class="num">6</span> تا <span class="num">10</span> ست سخت در هفته — نه هر روز صدها کرانچ.</p>
+  </section>
+
+  <!-- ===== VOLUME ===== -->
+  <section>
+    <h2>حجم هفتگی هر عضله (ست سخت در هفته)</h2>
+    <p>«ست سخت» یعنی ست کاری با شدت <span class="num">RIR 0</span> تا <span class="num">3</span>؛ ست‌های گرم‌کردن حساب نمی‌شوند. پژوهش‌ها نشان می‌دهند از حدود <span class="num">10</span> ست در هفته به بالا رشد محسوس‌تر می‌شود و بازه پاسخ‌گو برای بیشتر افراد <span class="num">10</span> تا <span class="num">20</span> ست است.</p>
+    <table>
+      <tr><th>عضله</th><th>ست در هفته</th><th>وضعیت</th></tr>
+      <tr><td>لت و پشت</td><td><span class="num">17</span></td><td>اولویت — بالای بازه</td></tr>
+      <tr><td>سینه (حدود نصفش بالا سینه)</td><td><span class="num">14</span></td><td>اولویت</td></tr>
+      <tr><td>سرشانه جانبی</td><td><span class="num">11</span> ست مستقیم + فشار غیرمستقیم پرس‌ها</td><td>اولویت — <span class="num">3</span> جلسه در هفته</td></tr>
+      <tr><td>سرشانه پشتی</td><td><span class="num">6</span></td><td>همراه پوسچر</td></tr>
+      <tr><td>چهارسر ران</td><td><span class="num">13</span></td><td>کافی</td></tr>
+      <tr><td>پشت ران و باسن</td><td><span class="num">12</span></td><td>کافی</td></tr>
+      <tr><td>جلو بازو</td><td><span class="num">9</span></td><td>نگهدارنده رو به رشد</td></tr>
+      <tr><td>پشت بازو</td><td><span class="num">9</span></td><td>نگهدارنده رو به رشد</td></tr>
+      <tr><td>شکم</td><td><span class="num">6</span></td><td>شروع؛ در صورت ریکاوری خوب تا <span class="num">10</span> قابل افزایش</td></tr>
+      <tr><td>ساق</td><td><span class="num">7</span></td><td>کافی</td></tr>
+    </table>
+    <p style="margin-top:10px">قانون افزایش حجم: هر بار فقط به <b>یک</b> عضله اولویت‌دار <span class="num">2</span> ست در هفته اضافه کن، بقیه ثابت بمانند. حجم بدون پیشرفت در وزنه یا تکرار، فقط خستگی است.</p>
+  </section>
+
+  <!-- ===== SQUAT / DEADLIFT RETURN ===== -->
+  <section>
+    <h2>برگشت مرحله‌ای اسکوات و ددلیفت (با سابقه دیسک <span class="num">L4/L5</span>)</h2>
+    <p>کمرت الان خیلی بهتر است و این نشانه خوبی است — ولی دلیل برگشت <b>تدریجی</b> است، نه پریدن به وزنه‌های قدیمی. اگر برای کار با وزنه روی ستون فقرات از پزشک یا فیزیوتراپیست مجوز نگرفته‌ای، اول آن را بگیر. هر مرحله را فقط وقتی رد کن که مرحله قبلی حداقل در <span class="num">2</span> جلسه کاملاً راحت و بدون درد بوده باشد.</p>
+    <div class="stages">
+      <div class="stage">
+        <span class="n"><span class="num">1</span></span>
+        <h3>تمرین هیپ‌هینج با چوب</h3>
+        <p>بدون وزنه؛ چوب روی پشت، تماس با سر، بین دو کتف و دنبالچه. لگن به عقب، ستون فقرات خنثی. اگر در هر زاویه‌ای بی‌حسی یا درد تیرکشنده به پا آمد، دامنه را کم کن.</p>
+      </div>
+      <div class="stage">
+        <span class="n"><span class="num">2</span></span>
+        <h3>گابلت اسکوات سبک</h3>
+        <p>دمبل سبک جلوی سینه، فقط تا عمق بدون درد. موازی شدن با زمین اجباری نیست؛ عمقی که کمر خنثی بماند کافی است.</p>
+      </div>
+      <div class="stage">
+        <span class="n"><span class="num">3</span></span>
+        <h3>ترپ‌بار ددلیفت یا ددلیفت رومانیایی دمبل</h3>
+        <p><span class="num">3</span> ست <span class="num">5</span> تا <span class="num">6</span> تکراری، هفته‌ای <span class="num">2</span> تا <span class="num">3</span> بار با حداقل <span class="num">1</span> روز فاصله. سینه بالا، فشار از پاشنه و حرکت لگن.</p>
+      </div>
+      <div class="stage">
+        <span class="n"><span class="num">4</span></span>
+        <h3>هالتر خالی</h3>
+        <p>اسکوات یا ددلیفت با میله خالی <span class="num">20 kg</span>؛ اضافه‌کردن وزنه فقط بعد از <span class="num">2</span> جلسه بدون درد در همین مرحله.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">قوانین بار در دوره برگشت</h3>
+    <ul>
+      <li>افزایش وزنه حداکثر <b><span class="num">+2.5 kg</span> در هفته</b> روی حرکت‌های برگشتی.</li>
+      <li>سقف شدت: <b><span class="num">RIR 2</span> تا <span class="num">3</span></b> (تکرار ذخیره) — حرکت‌های چندمفصلی سنگین هرگز تا ناتوانی نمی‌روند.</li>
+      <li>درد حین ست حداکثر <b><span class="num">2</span> تا <span class="num">3</span> از <span class="num">10</span></b>، بدون هیچ درد تیرکشنده به پا، و بدون شعله‌وری که بیشتر از <span class="num">24</span> ساعت بماند. اگر هرکدام پیش آمد، جلسه بعد یک مرحله برگرد عقب.</li>
+      <li>از خم‌شدن انتهای دامنه کمر زیر بار (گرد کردن کمر) و از بار محوری سنگین در حالت خستگی دوری کن.</li>
+      <li>برای ساختن پا به هالتر روی پشت نیاز نداری: پرس پا، اسکوات بلغاری، هک اسکوات و جلو پا عضله پا را کامل می‌سازند، بدون اینکه کمر محدودکننده باشد.</li>
+    </ul>
+  </section>
+
+  <!-- ===== RED FLAGS ===== -->
+  <section class="warn">
+    <h2>علائم خطر — تمرین را قطع کن و فوری به پزشک مراجعه کن</h2>
+    <ul>
+      <li>از دست دادن کنترل ادرار یا مدفوع، یا بی‌حسی در ناحیه بین پاها و داخل ران‌ها (بی‌حسی زینی) — اورژانس جراحی است.</li>
+      <li>ضعف پیش‌رونده پا یا افتادگی مچ پا (ناتوانی در بلند کردن جلوی پا یا راه رفتن روی پاشنه و پنجه).</li>
+      <li>درد، بی‌حسی یا گزگز هم‌زمان در <b>هر دو پا</b>.</li>
+      <li>درد تیرکشنده پا که روزبه‌روز بدتر می‌شود و هیچ وضعیت راحتی ندارد.</li>
+      <li>درد شبانه‌ای که از خواب بیدارت می‌کند، درد ثابت که با تغییر وضعیت آرام نمی‌شود، یا درد بعد از ضربه شدید؛ همچنین تب، کاهش وزن بی‌دلیل یا سابقه سرطان همراه با کمردرد جدید.</li>
+    </ul>
+  </section>
+
+  <!-- ===== POSTURE ===== -->
+  <section>
+    <h2>روتین پوسچر — <span class="num">10</span> تا <span class="num">15</span> دقیقه، هفته‌ای <span class="num">3</span> تا <span class="num">5</span> بار</h2>
+    <p>سر جلو، شانه گرد و لگن به جلو خم‌شده (که شکم را جلوتر نشان می‌دهد) با نشستن طولانی بدتر می‌شود. این روتین را می‌توانی آخر جلسه تمرین یا پخش‌شده در طول روز کاری انجام بدهی. انتظار واقع‌بینانه: صاف‌تر شدن پروفایل بدن از بغل در چند هفته؛ این روتین چربی کم نمی‌کند و سانتیمتر از کمر کم نمی‌کند — کارش چیدن درست دنده و لگن روی هم است.</p>
+    <table>
+      <tr><th>حرکت</th><th>دوز</th><th>برای چی</th></tr>
+      <tr><td>چین تاک (جمع کردن چانه) و تقویت خم‌کننده‌های عمقی گردن</td><td><span class="num">2×10</span></td><td>سر جلو</td></tr>
+      <tr><td>کشش سینه کوچک روی چارچوب در</td><td><span class="num">2×30 s</span></td><td>شانه گرد</td></tr>
+      <tr><td>بالا آوردن Y درازکش (تراپ پایین)</td><td><span class="num">2×12</span></td><td>شانه گرد و سر جلو</td></tr>
+      <tr><td>پول‌اپارت با کش</td><td><span class="num">2×15</span></td><td>پشت شانه و بین دو کتف</td></tr>
+      <tr><td>اسلاید دیواری سراتوس</td><td><span class="num">2×10</span></td><td>کنترل کتف</td></tr>
+      <tr><td>کشش خم‌کننده لگن (لانج زانوزده / کاناپه‌ای)</td><td><span class="num">2×30 s</span> هر طرف</td><td>لگن به جلو خم‌شده</td></tr>
+      <tr><td>ددباگ</td><td><span class="num">2×8</span> هر طرف</td><td>شکم عمیق و چیدن لگن</td></tr>
+      <tr><td>تنفس <span class="num">90-90</span> (خوابیده، لگن و زانو <span class="num">90</span> درجه، بازدم طولانی و آرام)</td><td><span class="num">2×5</span> نفس</td><td>چیدن دنده روی لگن</td></tr>
+    </table>
+    <p style="margin-top:10px">مهم‌ترین عادت پوسچر، نگه داشتن یک وضعیت «درست» نیست؛ <b>عوض کردن وضعیت</b> است: هر <span class="num">60</span> تا <span class="num">90</span> دقیقه، <span class="num">5</span> دقیقه بایست و راه برو. همین عادت، قدم روزانه‌ات را هم از نزدیک صفر به سمت <span class="num">6,000</span> تا <span class="num">8,000</span> قدم می‌برد — قدم را تدریجی بالا ببر: یک هفته در سطح راحت بمان، بعد حدود <span class="num">10%</span> اضافه کن؛ درد کمر خط قرمز توقف است.</p>
+  </section>
+
+  <!-- ===== PROGRESSION ===== -->
+  <section>
+    <h2>قوانین پیشرفت و ثبت</h2>
+    <div class="cols">
+      <div class="mini">
+        <h3>پیشرفت دوگانه (Double Progression)</h3>
+        <p>برای هر حرکت یک بازه تکرار داری؛ مثلاً <span class="num">3×8-12</span>. وقتی در همه ست‌ها به سقف بازه رسیدی (هر <span class="num">3</span> ست <span class="num">12</span> تکرار) با همان <span class="num">RIR</span> هدف، جلسه بعد وزنه را <span class="num">2.5 kg</span> (در حرکت‌های تک‌مفصلی <span class="num">1</span> تا <span class="num">2 kg</span>) بالا ببر و از کف بازه شروع کن.</p>
+      </div>
+      <div class="mini">
+        <h3>ثبت ست تاپ — از همین هفته</h3>
+        <p>«قدرتم بهتر شده» بدون عدد قابل قضاوت نیست. هر جلسه ست تاپ این‌ها را بنویس: پرس سینه، پرس بالا سینه، پرس پا، لت پول‌دان، پارویی و نشر جانب — وزنه × تکرار. اگر این عددها بالا بروند و کمر ثابت بماند، حجم در مسیر درست است.</p>
+      </div>
+      <div class="mini">
+        <h3>هفته سبک (Deload)</h3>
+        <p>هر <span class="num">4</span> تا <span class="num">6</span> هفته، یا وقتی عملکرد <span class="num">2</span> جلسه پشت سر هم افت کرد: یک هفته حجم را <span class="num">40%</span> تا <span class="num">50%</span> کم کن و شدت را روی <span class="num">RIR 3</span> تا <span class="num">4</span> نگه دار. هفته سبک عقب‌گرد نیست؛ جایی است که رشد خودش را نشان می‌دهد.</p>
+      </div>
+      <div class="mini">
+        <h3>گرم‌کردن</h3>
+        <p>قبل از اولین حرکت هر جلسه: <span class="num">5</span> دقیقه دوچرخه یا پیاده‌روی تند، بعد ست‌های گرم‌کردن پلکانی (<span class="num">50%</span>، <span class="num">70%</span>، <span class="num">85%</span> وزنه کاری) — این ست‌ها جزو حجم هفتگی حساب نمی‌شوند.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 WEEK REVIEW ===== -->
+  <section class="ok">
+    <h2>بازبینی هر <span class="num">4</span> هفته — با <span class="num">3</span> عدد تصمیم بگیر</h2>
+    <table>
+      <tr><th>عدد</th><th>روش اندازه‌گیری</th><th>هدف</th></tr>
+      <tr><td>روند وزن</td><td>وزن صبح ناشتا، میانگین <span class="num">7</span> روزه</td><td><span class="num">+0.15</span> تا <span class="num">0.25 kg</span> در هفته</td></tr>
+      <tr><td>دور کمر</td><td>روی ناف، صبح ناشتا، هفته‌ای <span class="num">1</span> بار، همیشه همان شرایط</td><td>ثابت تا حداکثر <span class="num">+0.5 cm</span> در ماه</td></tr>
+      <tr><td>قدرت ثبت‌شده</td><td>ست تاپ حرکت‌های اصلی</td><td>روند صعودی آرام</td></tr>
+    </table>
+    <ul style="margin-top:10px">
+      <li>هر سه در هدف‌اند → همین برنامه را ادامه بده.</li>
+      <li>وزن سریع‌تر از <span class="num">0.30 kg</span> در هفته بالا می‌رود یا کمر بیش از <span class="num">1 cm</span> در ماه زیاد شد → اول قدم و کالری را اصلاح کن (در صفحه رژیم)، برنامه تمرین عوض نمی‌شود.</li>
+      <li>کمر به <span class="num">85 cm</span> رسید → آن‌وقت درباره مینی‌کات تصمیم می‌گیریم؛ الان نه.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SOURCES ===== -->
+  <section>
+    <h2>منابع</h2>
+    <p class="src">حجم تمرینی و نرخ پیشرفت: Iraki et al. (2019), <i>Sports</i> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/">pmc.ncbi.nlm.nih.gov/articles/PMC6680710</a> ؛ متاآنالیز حجم تمرینی Schoenfeld, Ogborn &amp; Krieger (2017) و نقاط عطف حجمی Renaissance Periodization. کاهش چربی موضعی: متاآنالیز Ramirez-Campillo et al. (2022). برگشت به تمرین با سابقه دیسک: راهنمای WHO (2023) برای مدیریت غیرجراحی کمردرد مزمن و پروتکل‌های برگشت مرحله‌ای بارگذاری. اعداد این صفحه از گزارش ارزیابی کامل حجم‌گیری تو برداشته شده‌اند؛ این برنامه اطلاعات عمومی آموزشی است، نه نسخه پزشکی.</p>
+  </section>
+
+  <p class="foot">برنامه غذایی در صفحه‌ای جداگانه است؛ این صفحه فقط تمرین است.</p>
+
+</div>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>
