@@ -16,35 +16,18 @@
 <title>برنامه تمرینی موکا</title>
 <style>
   :root{
-    --bg:#0d0b1e;
-    --bg2:#14102e;
-    --card:#1a1638;
-    --card2:#211b47;
-    --line:#322a63;
-    --txt:#f2efff;
-    --muted:#b6aede;
-    --violet:#8b7cf6;
-    --violet2:#6d5df0;
-    --cyan:#2fd6c8;
-    --amber:#ffb84d;
-    --coral:#ff7a6b;
-    --lime:#a8e063;
-    --pink:#f27bb5;
-    --radius:18px;
+    --bg:#0d0b1e;--bg2:#14102e;--card:#1a1638;--card2:#211b47;--line:#322a63;
+    --txt:#f2efff;--muted:#b6aede;--violet:#8b7cf6;--violet2:#6d5df0;
+    --cyan:#2fd6c8;--amber:#ffb84d;--coral:#ff7a6b;--lime:#a8e063;--pink:#f27bb5;--radius:18px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -80px, rgba(109,93,240,.35), transparent 60%),
+  body{margin:0;font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+    background:radial-gradient(900px 500px at 85% -80px, rgba(109,93,240,.35), transparent 60%),
       radial-gradient(700px 420px at 5% 220px, rgba(47,214,200,.14), transparent 60%),
       linear-gradient(180deg,var(--bg2),var(--bg) 340px);
-    color:var(--txt);
-    line-height:1.9;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-  }
+    color:var(--txt);line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
   .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
   .wrap{max-width:1060px;margin:0 auto;padding:20px 16px 56px}
   h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 6px;line-height:1.4}
@@ -52,68 +35,42 @@
   h3{font-size:1.08rem;margin:0 0 8px}
   p{margin:0 0 10px}
   .sub{color:var(--muted);font-size:1rem}
-  .hero{
-    background:linear-gradient(135deg,rgba(109,93,240,.32),rgba(47,214,200,.12) 55%,rgba(242,123,181,.14));
-    border:1px solid var(--line);
-    border-radius:24px;
-    padding:26px 22px;
-    margin-bottom:18px;
-    box-shadow:0 18px 44px rgba(0,0,0,.35);
-  }
+  .hero{background:linear-gradient(135deg,rgba(109,93,240,.32),rgba(47,214,200,.12) 55%,rgba(242,123,181,.14));
+    border:1px solid var(--line);border-radius:24px;padding:26px 22px;margin-bottom:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{
-    background:rgba(13,11,30,.55);border:1px solid var(--line);
-    border-radius:999px;padding:6px 14px;font-size:.92rem;color:var(--txt);
-  }
+  .chip{background:rgba(13,11,30,.55);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem}
   .chip b{color:var(--cyan)}
-  section{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:22px 20px;
-    margin-bottom:18px;
-    box-shadow:0 10px 28px rgba(0,0,0,.28);
-  }
-  .rir-box{
-    background:linear-gradient(135deg,rgba(255,184,77,.16),rgba(255,122,107,.10));
-    border:1.5px solid var(--amber);
-  }
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:18px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  .rir-box{background:linear-gradient(135deg,rgba(255,184,77,.16),rgba(255,122,107,.10));border:1.5px solid var(--amber)}
   .rir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
   .rir-cell{background:rgba(13,11,30,.5);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .rir-cell .big{font-size:1.35rem;font-weight:800;color:var(--amber)}
   .example{background:rgba(47,214,200,.10);border:1px dashed var(--cyan);border-radius:14px;padding:12px 16px}
   .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
-  .day{
-    background:var(--card2);border:1px solid var(--line);border-radius:14px;
-    padding:12px;text-align:center;
-  }
+  .day{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
   .day .d{color:var(--muted);font-size:.85rem}
   .day .t{font-weight:700;font-size:.98rem}
   .day.rest{opacity:.62;border-style:dashed}
+  .day.cardio{border-color:var(--lime)}
   .day .time{color:var(--cyan);font-size:.85rem}
   .exlist{display:flex;flex-direction:column;gap:10px}
-  .ex{
-    display:grid;grid-template-columns:1fr auto;gap:4px 14px;
-    background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
-  }
+  .ex{display:grid;grid-template-columns:1fr auto;gap:4px 14px;background:var(--card2);
+    border:1px solid var(--line);border-radius:14px;padding:12px 16px}
   .ex .name{font-weight:700}
   .ex .scheme{font-weight:800;color:var(--cyan);font-size:1.05rem;text-align:left}
   .ex .meta{grid-column:1/-1;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 16px}
   .ex .meta b{color:var(--amber);font-weight:700}
   .tag{display:inline-block;border-radius:8px;padding:1px 10px;font-size:.8rem;font-weight:700}
   .tag.pri{background:rgba(242,123,181,.18);color:var(--pink);border:1px solid var(--pink)}
-  .tag.back{background:rgba(168,224,99,.14);color:var(--lime);border:1px solid var(--lime)}
+  .tag.abs{background:rgba(168,224,99,.14);color:var(--lime);border:1px solid var(--lime)}
+  .tag.arm{background:rgba(255,184,77,.14);color:var(--amber);border:1px solid var(--amber)}
   table{width:100%;border-collapse:collapse;font-size:.95rem}
   th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:top}
   th{color:var(--cyan);font-weight:700}
   tr:last-child td{border-bottom:none}
-  .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .stage{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .stage .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--violet2);color:#fff;font-weight:800;margin-bottom:8px}
   ul{margin:6px 0 10px;padding-inline-start:20px}
   li{margin-bottom:6px}
-  .warn{border:1.5px solid var(--coral);background:linear-gradient(135deg,rgba(255,122,107,.14),rgba(255,122,107,.05))}
-  .warn h2{color:var(--coral)}
   .ok{border-color:var(--lime)}
   .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
   .mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -121,14 +78,10 @@
   .src a{color:var(--cyan);word-break:break-all}
   a{color:var(--cyan)}
   .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px}
-  /* ===== WORKOUT LOG ===== */
   .log-sec{border:1.5px solid var(--violet)}
   .log-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:14px 0 6px}
-  .log-day-btn{
-    background:var(--card2);border:1.5px solid var(--line);border-radius:14px;
-    color:var(--txt);padding:10px 6px;font-family:inherit;font-size:.92rem;font-weight:700;
-    cursor:pointer;line-height:1.6;
-  }
+  .log-day-btn{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);
+    padding:10px 6px;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;line-height:1.6}
   .log-day-btn small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
   .log-day-btn.active{background:linear-gradient(135deg,var(--violet2),rgba(47,214,200,.35));border-color:var(--cyan);color:#fff}
   .log-day-btn.active small{color:#e6e2ff}
@@ -143,34 +96,25 @@
   .set-head{color:var(--muted);font-size:.75rem;text-align:center;margin-bottom:4px}
   .set-row{margin-bottom:6px}
   .set-row .sn{color:var(--muted);font-weight:700;text-align:center;font-size:.9rem}
-  .set-row input{
-    width:100%;min-width:0;background:#12102a;border:1px solid var(--line);border-radius:10px;
+  .set-row input{width:100%;min-width:0;background:#12102a;border:1px solid var(--line);border-radius:10px;
     color:var(--txt);padding:9px 4px;font-size:16px;text-align:center;direction:ltr;
-    font-variant-numeric:tabular-nums;font-family:inherit;
-  }
+    font-variant-numeric:tabular-nums;font-family:inherit}
   .set-row input:focus{outline:none;border-color:var(--cyan)}
   .set-row.is-done input{border-color:var(--lime)}
-  .done-btn{
-    width:38px;height:40px;border-radius:10px;border:1.5px solid var(--line);
-    background:transparent;color:var(--muted);font-size:1.05rem;cursor:pointer;font-family:inherit;padding:0;
-  }
+  .done-btn{width:38px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;
+    color:var(--muted);font-size:1.05rem;cursor:pointer;font-family:inherit;padding:0}
   .done-btn.on{background:var(--lime);border-color:var(--lime);color:#16260a;font-weight:900}
   .log-ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .mini-btn{
-    background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);
-    padding:6px 12px;font-family:inherit;font-size:.85rem;cursor:pointer;
-  }
+  .mini-btn{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);
+    padding:6px 12px;font-family:inherit;font-size:.85rem;cursor:pointer}
   .mini-btn:active{border-color:var(--cyan);color:var(--cyan)}
   .hist-panel{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:.88rem}
   .hist-panel.open{display:block}
   .hist-panel .hrow{color:var(--muted);margin-bottom:4px}
   .hist-panel .hrow b{color:var(--txt)}
-  .btn{
-    display:inline-block;border:none;border-radius:14px;cursor:pointer;font-family:inherit;
-    font-weight:800;font-size:1rem;padding:13px 20px;color:#fff;
-    background:linear-gradient(135deg,var(--violet2),#4f46c8);
-    box-shadow:0 8px 22px rgba(109,93,240,.35);
-  }
+  .btn{display:inline-block;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-weight:800;
+    font-size:1rem;padding:13px 20px;color:#fff;background:linear-gradient(135deg,var(--violet2),#4f46c8);
+    box-shadow:0 8px 22px rgba(109,93,240,.35)}
   .btn:active{transform:scale(.98)}
   .btn.secondary{background:var(--card2);border:1.5px solid var(--line);color:var(--txt);box-shadow:none;font-size:.92rem;padding:11px 16px}
   .log-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -180,8 +124,10 @@
   .log-status.ok{background:rgba(168,224,99,.14);border:1px solid var(--lime);color:var(--lime)}
   .log-status.err{background:rgba(255,122,107,.14);border:1px solid var(--coral);color:var(--coral)}
   .sess-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .sess-item{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
-  .sess-item .del{background:transparent;border:1px solid var(--coral);color:var(--coral);border-radius:8px;padding:4px 10px;font-family:inherit;font-size:.8rem;cursor:pointer}
+  .sess-item{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;
+    background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
+  .sess-item .del{background:transparent;border:1px solid var(--coral);color:var(--coral);border-radius:8px;
+    padding:4px 10px;font-family:inherit;font-size:.8rem;cursor:pointer}
   .log-empty{color:var(--muted);font-size:.92rem}
   @media (max-width:560px){
     section{padding:18px 14px}
@@ -189,80 +135,77 @@
     .ex .scheme{text-align:right}
     th,td{padding:8px 5px;font-size:.88rem}
   }
+  .ex .why{flex-basis:100%;color:var(--muted)}
+  .ex .why b{color:var(--lime)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ===== HERO ===== -->
   <header class="hero">
     <h1>برنامه تمرینی موکا</h1>
-    <p class="sub">ساختار جدید، از صفر و بر اساس پژوهش: <span class="num">5</span> روز در هفته — بالاتنه / پایین‌تنه دو بار در هفته، به‌علاوه یک روز تخصصی کوتاه برای نقاط ضعف. هر عضله هفته‌ای <span class="num">2</span> بار تمرین می‌شود و سه نقطه ضعفت (بالای سینه، لت و سرشانه جانبی) یک جلسه سومِ سبک و کم‌خستگی هم می‌گیرند تا فرم V ساخته شود — بدون بار محوری سنگین روی کمر.</p>
+    <p class="sub">نسخه تحقیق‌شده: همه تکنیک‌ها و حرکت‌ها با پژوهش مقایسه شدند و فقط برنده‌ها ماندند. <span class="num">5</span> روز وزنه + دوشنبه هوازی و شکم، جمعه استراحت. بالای سینه، پهنای لت، سرشانه جانبی، بازو، شکم و فیله کمر نقاط ضعف‌اند و بیشترین حجم و فرکانس را می‌گیرند. اسکوات و ددلیفت هالتر فعلاً نیستند — پا با هک اسکوات، پرس پا، بلغاری و جلو پا ساخته می‌شود. زیر هر حرکت نوشته شده <b>«چرا این حرکت؟»</b> تا دلیل هر انتخاب معلوم باشد.</p>
     <div class="chips">
       <span class="chip">وزن فعلی: <b><span class="num">63 kg</span></b></span>
       <span class="chip">قد: <b><span class="num">164 cm</span></b></span>
-      <span class="chip">سابقه تمرین: <b><span class="num">3.5</span> سال</b></span>
+      <span class="chip">بازو: <b><span class="num">29 cm</span></b></span>
+      <span class="chip">کمر: <b><span class="num">83 cm</span></b></span>
       <span class="chip">ساعت تمرین: <b><span class="num">12:00</span> ظهر</b></span>
       <span class="chip">هدف وزنی: <b><span class="num">+0.15</span> تا <span class="num">0.25 kg</span> در هفته</b></span>
+      <span class="chip">قدم روزانه: <b><span class="num">7,000-10,000</span></b></span>
     </div>
   </header>
 
-  <!-- ===== RIR EXPLAINER ===== -->
   <section class="rir-box" id="rir">
     <h2>RIR یعنی چی؟</h2>
-    <p><b>RIR</b> مخفف <span class="num" dir="ltr">Reps in Reserve</span> است؛ یعنی <b>«تکرار ذخیره»</b> — تعداد تکراری که وقتی ست را تمام می‌کنی، هنوز <b>می‌توانستی</b> انجام بدهی ولی ندادی. به زبان ساده: چند تکرار دیگر در توانت مانده بود تا به ناتوانی کامل برسی؟</p>
+    <p><b>RIR</b> مخفف <span class="num" dir="ltr">Reps in Reserve</span> است؛ یعنی <b>«تکرار ذخیره»</b> — تعداد تکراری که وقتی ست را تمام می‌کنی، هنوز <b>می‌توانستی</b> انجام بدهی ولی ندادی.</p>
     <div class="rir-grid">
-      <div class="rir-cell">
-        <div class="big"><span class="num">RIR 2</span></div>
-        <p>ست را <span class="num">2</span> تکرار قبل از ناتوانی قطع می‌کنی؛ یعنی <span class="num">2</span> تکرار دیگر در توانت بود.</p>
-      </div>
-      <div class="rir-cell">
-        <div class="big"><span class="num">RIR 1</span></div>
-        <p>فقط <span class="num">1</span> تکرار دیگر می‌توانستی بزنی. ست خیلی سخت است، ولی هنوز به ناتوانی نرسیدی.</p>
-      </div>
-      <div class="rir-cell">
-        <div class="big"><span class="num">RIR 0</span></div>
-        <p>ناتوانی کامل؛ حتی <span class="num">1</span> تکرار دیگر هم نمی‌توانستی بزنی. در این برنامه فقط ست آخرِ حرکت‌های تک‌مفصلی امن (نشر جانب، جلو پا، پشت پا، پوش‌دان، فلای) اجازه دارد به اینجا برسد — هرگز روی حرکت سنگین یا محوری.</p>
-      </div>
-      <div class="rir-cell">
-        <div class="big"><span class="num">RIR 3</span></div>
-        <p><span class="num">3</span> تکرار در ذخیره داری؛ شدت متوسط. سقف شدت ترپ‌بار ددلیفت و حرکت‌های برگشتی با سابقه دیسک همین‌جاست: همیشه <span class="num">RIR 2</span> تا <span class="num">3</span>.</p>
-      </div>
+      <div class="rir-cell"><div class="big"><span class="num">RIR 2-3</span></div>
+        <p>شدت بیشتر ست‌های چندمفصلی و بک‌آف‌ها. رشد تقریباً همان ناتوانی است، خستگی خیلی کمتر.</p></div>
+      <div class="rir-cell"><div class="big"><span class="num">RIR 1-2</span></div>
+        <p>ست تاپ حرکت‌های اصلی و بیشتر ست‌های تک‌مفصلی اینجاست.</p></div>
+      <div class="rir-cell"><div class="big"><span class="num">RIR 0-1</span></div>
+        <p>فقط ست آخرِ تک‌مفصلی‌های امن (نشر جانب، جلو/پشت پا، بازو، فلای، کرانچ کابل) و فینیشرها.</p></div>
+      <div class="rir-cell"><div class="big"><span class="num">RIR 3-4</span></div>
+        <p>هفته دی‌لود: همان حرکت‌ها، نصف ست‌ها، بدون هیچ تکنیک فشاری.</p></div>
     </div>
-    <div class="example">
-      <b>مثال:</b> اگر در پرس سینه <span class="num">8</span> تکرار با <span class="num">RIR 2</span> (تکرار ذخیره) بزنی، یعنی اگر ادامه می‌دادی، دقیقاً <span class="num">10</span> تکرار می‌توانستی بزنی و تکرار <span class="num">11</span> دیگر بالا نمی‌آمد. پس وزنه را طوری انتخاب کن که ست روی تکرار <span class="num">8</span> تمام شود، ولی حس کنی <span class="num">2</span> تای دیگر هم در توانت هست.
-    </div>
-    <p style="margin-top:12px">قانون کلی این برنامه: بیشتر ست‌ها با <span class="num">RIR 1</span> تا <span class="num">3</span> — حرکت‌های چندمفصلی در ست‌های اول <span class="num">RIR 2</span> و در ست آخر <span class="num">RIR 1</span> تا <span class="num">2</span>، و هیچ حرکت سنگین یا محوری (پرس پا، RDL، اسکوات بلغاری، ترپ‌بار) تا ناتوانی نمی‌رود. پژوهش‌ها (Grgic 2022؛ Refalo 2023) نشان می‌دهند تمرین تا ناتوانی برتری معناداری برای رشد ندارد، ولی خستگی و به‌هم‌ریختن فرم را چند برابر می‌کند — و به‌هم‌ریختن فرم زیر بار دقیقاً همان ریسک کمر توست.</p>
+    <div class="example"><b>مثال:</b> پرس بالا سینه <span class="num">8</span> تکرار با <span class="num">RIR 2</span> یعنی اگر ادامه می‌دادی دقیقاً <span class="num">10</span> تکرار می‌توانستی بزنی و تکرار <span class="num">11</span> بالا نمی‌آمد.</div>
+    <p style="margin-top:12px">متارگرسیون Robinson (2024) نشان داد رشد هرچه به ناتوانی نزدیک‌تر شوی بیشتر می‌شود، ولی تفاوت ناتوانی کامل با <span class="num">RIR 1-3</span> ناچیز است و خستگی‌اش چند برابر. برای همین ناتوانی فقط روی ست آخر تک‌مفصلی‌هاست.</p>
   </section>
 
-  <!-- ===== WEEKLY SCHEDULE ===== -->
   <section>
-    <h2>برنامه هفته — چرا این ساختار؟</h2>
-    <p>پژوهش فرکانس تمرین (Schoenfeld 2019؛ Pelland 2026) می‌گوید وقتی حجم هفتگی برابر باشد، تعداد دفعات تمرین هر عضله به‌تنهایی جادو نمی‌کند؛ چیزی که مهم است این است که حجم هر عضله پخش شود، چون در هر جلسه سقف ست مفید برای یک عضله حدود <span class="num">6</span> تا <span class="num">8</span> ست است و بعد از حدود <span class="num">11</span> ست، ست‌های اضافه تقریباً چیزی به رشد اضافه نمی‌کنند. برای همین حجم بالای نقاط ضعف تو (سینه <span class="num">18</span> ست، پشت <span class="num">19</span> ست) به جای یک جلسه له‌کننده، روی <span class="num">3</span> جلسه پخش شده است. پا عمداً فقط <span class="num">2</span> بار در هفته می‌ماند تا خستگی تجمعی ستون فقرات کم بماند، و روز پنجشنبه کوتاه (حدود <span class="num">70</span> دقیقه) و بدون هیچ بار محوری است. هر جلسه با گرم‌کردن <span class="num">10</span> دقیقه‌ای داخل سقف <span class="num">1</span> ساعت و <span class="num">45</span> دقیقه جا می‌شود.</p>
+    <h2>حکم تحقیق — تکنیک‌ها چطور انتخاب شدند؟</h2>
+    <p>همه تکنیک‌های معروف با ست معمولی و حجم برابر مقایسه شدند. نتیجه صادقانه: <b>هیچ تکنیک فشاری (دراپ‌ست، رست-پاز، مایو-رپس، سوپرست) وقتی حجم و تلاش برابر باشد، از ست معمولی بیشتر عضله نمی‌سازد</b> — ابزار صرفه‌جویی در وقت‌اند، با خستگی بیشتر. پس این برنامه این‌طور چیده شده:</p>
+    <ul>
+      <li><b><span class="num">80-90%</span> ست معمولی و «ست تاپ + بک‌آف»</b> روی حرکت‌های اصلی (پرس بالا سینه، هک اسکوات، لت پول‌دان): یک ست سنگین <span class="num">5-10</span> تکرار با <span class="num">RIR 1-2</span>، بعد <span class="num">2</span> ست با <span class="num">10-15%</span> وزنه کمتر. ست تاپ عددی است که پیشرفتت با آن سنجیده می‌شود.</li>
+      <li><b>سوپرست آنتاگونیست</b> (جلو بازو + پشت بازو، جلو پا + پشت پا نشسته): پژوهش Burke (2026، <span class="num">43</span> نفر تمرین‌کرده) رشد و قدرت برابر با <span class="num">36%</span> وقت کمتر نشان داد. بهترین ابزار وقت توست.</li>
+      <li><b>فقط یک فینیشر برای هر عضله ضعیف در هفته</b> — رست-پاز، دراپ‌ست یا تکرار نیمه در کشش (Lengthened Partials) — فقط روی تک‌مفصلی و دستگاه، هرگز روی حرکت سنگین. متاآنالیزها برای دراپ‌ست (Sødal 2023؛ Havers 2026) و رست-پاز برتری معناداری نسبت به ست معمولی پیدا نکردند؛ پس دوزشان کم است تا خستگی جلسه بعد را خراب نکند. جای فینیشرها در این برنامه: سینه و سرشانه جانبی و پشت بازو پنجشنبه (قبل از استراحت جمعه)، جلو بازو شنبه؛ لت هیچ فینیشری ندارد و با ست معمولی و ست تاپ ساخته می‌شود.</li>
+      <li><b>عضله در طول بلند و دامنه کامل:</b> چیزی که واقعاً برتری دارد همین است — پشت پا نشسته به‌جای خوابیده، پشت بازو بالای سر به‌جای فقط پوش‌دان، جلو بازو شیب‌دار کنار لاری، هک و پرس پا عمیق، جلو پا برای راست رانی.</li>
+      <li><b>بدون پیش‌خستگی و سوپرست هم‌عضله:</b> پژوهش‌ها سودی نشان ندادند و بار حرکت اصلی را کم می‌کنند. پایین‌آوردن وزنه <span class="num">2-3</span> ثانیه‌ای و مکث <span class="num">1</span> ثانیه‌ای در کشش روی حرکت‌های مشخص، برای اجرای تمیز و تکرار قابل مقایسه.</li>
+      <li><b>استراحت واقعی:</b> چندمفصلی <span class="num">2-3 min</span>، تک‌مفصلی <span class="num">60-120 s</span>، بعد از هر جفت سوپرست <span class="num">90-120 s</span>. استراحت کوتاه برای «پمپ» حجم را می‌کشد.</li>
+    </ul>
+    <p><b>از روی عکس‌ها:</b> بالای سینه زیر ترقوه تخت است، لت‌ها پهنا ندارند، سرشانه جانبی کم است، بازو روی <span class="num">29 cm</span> گیر کرده، پایین شکم نرم و جلوست و فیله کمر ضعیف است؛ سرشانه جلو و جلو بازو از بغل بهترین قسمت‌هایت‌اند. پس نقاط ضعف اول جلسه و <span class="num">2-3</span> بار در هفته می‌آیند، سرشانه جلو حجم مستقیم کمی می‌گیرد، و دوشنبه بین روزهای پا و بالاتنه روز هوازی و شکم است.</p>
     <div class="days">
-      <div class="day"><div class="d">شنبه</div><div class="t">بالاتنه A</div><div class="time">بالای سینه + لت</div></div>
-      <div class="day"><div class="d">یکشنبه</div><div class="t">پایین‌تنه A</div><div class="time">چهارسرمحور</div></div>
-      <div class="day rest"><div class="d">دوشنبه</div><div class="t">استراحت</div><div class="time">پیاده‌روی سبک</div></div>
-      <div class="day"><div class="d">سه‌شنبه</div><div class="t">بالاتنه B</div><div class="time">پرس + سرشانه جانبی</div></div>
-      <div class="day"><div class="d">چهارشنبه</div><div class="t">پایین‌تنه B</div><div class="time">هینج + باسن + تک‌پا</div></div>
-      <div class="day"><div class="d">پنجشنبه</div><div class="t">نقاط ضعف</div><div class="time">کوتاه، حدود <span class="num">70</span> دقیقه</div></div>
-      <div class="day rest"><div class="d">جمعه</div><div class="t">استراحت کامل</div><div class="time">—</div></div>
+      <div class="day"><div class="d">شنبه</div><div class="t">بالاتنه A</div><div class="time">بالای سینه + لت + بازو</div></div>
+      <div class="day"><div class="d">یکشنبه</div><div class="t">پایین‌تنه A</div><div class="time">هک + هینج + فیله + شکم کوتاه</div></div>
+      <div class="day cardio"><div class="d">دوشنبه</div><div class="t">هوازی + شکم</div><div class="time">زون <span class="num">2</span> + شکم کامل</div></div>
+      <div class="day"><div class="d">سه‌شنبه</div><div class="t">بالاتنه B</div><div class="time">بالای سینه + بارفیکس + بازو</div></div>
+      <div class="day"><div class="d">چهارشنبه</div><div class="t">پایین‌تنه B</div><div class="time">بلغاری + باسن + فیله</div></div>
+      <div class="day"><div class="d">پنجشنبه</div><div class="t">نقاط ضعف</div><div class="time">سرشانه جانبی، بالای سینه، لت، بازو</div></div>
+      <div class="day rest"><div class="d">جمعه</div><div class="t">استراحت کامل</div><div class="time">فقط قدم</div></div>
     </div>
-    <p style="margin-top:12px"><b>شروع بلوک:</b> ست‌هایی که پایین برای هر روز می‌بینی، حجم «اوج» بلوک است (هفته <span class="num">4</span> و <span class="num">5</span>). هفته <span class="num">1</span> را با حدود <span class="num">80%</span> این ست‌ها شروع کن (ست آخر بیشتر حرکت‌ها را حذف کن)، هر هفته حدود <span class="num">1</span> ست به هر عضله اضافه کن تا به اوج برسی، و هفته <span class="num">6</span> دی‌لود است (بخش پیشرفت را ببین).</p>
-    <p><b>اگر یک هفته فقط <span class="num">4</span> روز رسیدی:</b> روز پنجشنبه حذف می‌شود و در عوض <span class="num">2</span> ست پرس بالا سینه، <span class="num">2</span> ست لت پول‌دان و <span class="num">2</span> ست نشر جانب بین روزهای شنبه و سه‌شنبه پخش می‌شود. روزهای اصلی هرگز حذف نمی‌شوند.</p>
+    <p style="margin-top:12px"><b>کالری:</b> روز وزنه حدود <span class="num">2400 kcal</span>، دوشنبه هوازی حدود <span class="num">2300 kcal</span> (کالری هوازی را پس می‌خوری)، جمعه حدود <span class="num">2200 kcal</span>؛ پروتئین هر روز حدود <span class="num">135 g</span>. جزئیات غذا در صفحه رژیم است.</p>
+    <p><b>شروع بلوک:</b> ست‌های پایین کف بازه‌اند. هفته <span class="num">1-2</span> همین را بزن؛ فقط اگر عملکرد بالا می‌رود، کوفتگی تا جلسه بعد خوابیده و مفصل‌ها آرام‌اند، هر هفته <span class="num">1</span> ست به یک عضله ضعیف اضافه کن. بیشتر، وقتی تکرار و وزنه می‌افتد، بهتر نیست.</p>
   </section>
 
-  <!-- ===== WORKOUT LOG ===== -->
   <section class="log-sec" id="workout-log">
     <h2>ثبت تمرین امروز</h2>
-    <p>روزت را انتخاب کن؛ حرکت‌های همان روز با ست و تکرار و <span class="num">RIR</span> برنامه می‌آیند. برای هر ست، وزنه (<span class="num">kg</span>) و تکراری که واقعاً زدی را وارد کن، <span class="num">RIR</span> رسیده اختیاری است و وقتی ست تمام شد تیکش را بزن. کنار هر حرکت، دفعه قبلت هم هست تا پیشرفت دوگانه را راحت اعمال کنی.</p>
+    <p>روزت را انتخاب کن؛ حرکت‌های همان روز با ست و تکرار و <span class="num">RIR</span> برنامه می‌آیند. برای هر ست وزنه (<span class="num">kg</span>) و تکراری که واقعاً زدی را وارد کن و وقتی ست تمام شد تیکش را بزن. کنار هر حرکت، دفعه قبلت هم هست. <b>روز دوشنبه:</b> برای تردمیل، در ستون وزنه درصد شیب و در ستون تکرار دقیقه‌ها را بنویس (مثلاً وزنه <span class="num">12</span> و تکرار <span class="num">35</span> یعنی شیب <span class="num">12%</span> به مدت <span class="num">35</span> دقیقه).</p>
     <div class="log-days" id="logDays"></div>
     <p class="log-date">تاریخ امروز: <span class="num" id="logToday"></span></p>
     <div id="logExercises"></div>
     <div class="log-actions">
-      <div class="row">
-        <button type="button" class="btn" id="logSaveBtn">ذخیره این جلسه</button>
-      </div>
+      <div class="row"><button type="button" class="btn" id="logSaveBtn">ذخیره این جلسه</button></div>
       <div class="row">
         <button type="button" class="btn secondary" id="logDownloadBtn">دانلود بک‌آپ (JSON)</button>
         <button type="button" class="btn secondary" id="logCopyBtn">کپی خلاصه برای موکا</button>
@@ -275,412 +218,234 @@
     <div class="sess-list" id="logSessions"></div>
   </section>
 
-  <!-- ===== UPPER A ===== -->
   <section>
-    <h2>شنبه — بالاتنه A (تمرکز: بالای سینه + پهنای لت) — <span class="num">24</span> ست، حدود <span class="num">95</span> دقیقه</h2>
+    <h2>شنبه — بالاتنه A (بالای سینه + پهنای لت + بازو) — <span class="num">24</span> ست، حدود <span class="num">95</span> دقیقه</h2>
     <div class="exlist">
-      <div class="ex">
-        <span class="name">پرس بالا سینه دمبل، شیب <span class="num">30</span> درجه <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">4×6-10</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>اول جلسه، وقتی سرحالی. شیب دقیقاً <span class="num">30</span> درجه: پژوهش Rodriguez-Ridao (2020) نشان داد فعالیت بالای سینه در <span class="num">30</span> درجه به اوج می‌رسد و از <span class="num">45</span> درجه به بالا کار به سرشانه جلو منتقل می‌شود — شیب تند نزن، سرشانه جلو از قبل بهترین عضله توست.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پرس سینه تخت دستگاه</span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>برای بخش میانی و پایینی سینه؛ مجموع ست‌های تخت هفته فقط <span class="num">5</span> ست است چون اولویت با بالای سینه است.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">لت پول‌دان از جلو، دست متوسط یا خنثی <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">4×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90 s - 2 min</span></b></span><span>میله از جلو پایین می‌آید، نه پشت گردن (پشت گردن هیچ برتری برای لت ندارد و به گردن و شانه فشار اضافه می‌آورد). دست خیلی باز لازم نیست؛ دستی را انتخاب کن که با آن محکم‌تر می‌کشی و آرنج‌ها را به سمت لگن پایین می‌آوری.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پارویی تی‌بار سینه‌تکیه</span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90 s - 2 min</span></b></span><span>سینه روی پد می‌ماند؛ نگه‌داشتن ایستای کمر زیر بار (مثل پارویی خم هالتر) کاملاً حذف می‌شود و برای سابقه دیسک امن‌تر است.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">نشر جانب کابل <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">4×12-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>دامنه کامل، از کنار بدن تا حدود <span class="num">90</span> درجه، پایین‌آوردن <span class="num">2</span> ثانیه‌ای و بدون تاب دادن. پژوهش Larsen (2025) نشان داد نشر کابل و دمبل رشد برابری برای سرشانه جانبی می‌دهند؛ پس هرکدام راحت‌تر است. پرس سرشانه جای این حرکت را نمی‌گیرد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">فیس پول</span>
-        <span class="scheme"><span class="num">2×15-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>سرشانه پشتی و سلامت شانه؛ طناب را به سمت پیشانی بکش و در انتها دست‌ها را بچرخان.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">جلو بازو کابل</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>آرنج ثابت؛ جلو بازو از کشش‌های پشت هم کار غیرمستقیم زیادی می‌گیرد، برای همین ست مستقیمش کم است.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پشت بازو طناب (پوش‌دان)</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>آرنج چسبیده به بدن؛ پشت بازو هم از پرس‌ها کار غیرمستقیم زیادی می‌گیرد.</span></span>
-      </div>
+      <div class="ex"><span class="name">پرس بالا سینه اسمیت یا هالتر، شیب دقیقاً <span class="num">30</span> درجه <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">1×5-8 + 2×8-10</span></span>
+        <span class="meta"><span>تکنیک: <b>ست تاپ + <span class="num">2</span> بک‌آف (<span class="num">10-15%</span> سبک‌تر)</b></span><span>شدت: <b>تاپ <span class="num">RIR 1-2</span>، بک‌آف <span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> اول جلسه، وقتی تازه‌ای. بالای سینه در شیب دقیقاً <span class="num">30</span> درجه بیشترین فعالیت را دارد و از <span class="num">45</span> درجه به بالا کار به سرشانه جلو می‌رود که بهترین عضله توست. آرنج <span class="num">45-60</span> درجه از بدن، مکث <span class="num">1</span> ثانیه‌ای روی سینه، کشش عمیق پایین.</span></span></div>
+      <div class="ex"><span class="name">لت پول‌دان از جلو، دست پرونیت <span class="num">1-1.5</span> برابر عرض شانه <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">1×6-10 + 2×10-12</span></span>
+        <span class="meta"><span>تکنیک: <b>ست تاپ + <span class="num">2</span> بک‌آف</b></span><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> موتور پهنای لت با بار قابل کنترل دقیق. عرض دست تقریباً مهم نیست (دست خیلی باز فقط بار را کم می‌کند)؛ بالای حرکت مکث در کشش کامل، آرنج‌ها به سمت دنده و لگن، سینه بالا.</span></span></div>
+      <div class="ex"><span class="name">پارویی سینه‌تکیه (چست‌ساپورتد رو)، آرنج چسبیده <span class="num">20-30</span> درجه</span><span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> آرنج پایین و چسبیده یعنی لت؛ تکیه سینه یعنی فیله کمر برای روزهای پا تازه می‌ماند تا اکستنشن و RDL باکیفیت بزنی.</span></span></div>
+      <div class="ex"><span class="name">فلای کابل پایین به بالا <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">2×12-15</span></span>
+        <span class="meta"><span>تکنیک: <b>ست معمولی، بدون فینیشر (فینیشر هفته سینه پنجشنبه است)</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> خط کشش در راستای الیاف بالای سینه و کابل در کشش کامل هم بار را نگه می‌دارد؛ اگر وقت کم بود همین حرکت حذف می‌شود، نه پرس اصلی.</span></span></div>
+      <div class="ex"><span class="name">نشر جانب کابل (قرقره هم‌سطح لگن) <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">4×12-20</span></span>
+        <span class="meta"><span>تکنیک: <b>ست معمولی، بدون فینیشر (فینیشر هفته سرشانه جانبی مایو-رپس پنجشنبه است)</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> پژوهش Larsen (2025، <span class="num">24</span> نفر تمرین‌کرده) رشد نشر کابل و دمبل را برابر نشان داد؛ کابل در کشش هم بار دارد و ریزبارگذاری‌اش راحت است. تا حدود <span class="num">90</span> درجه، با آرنج هدایت کن، پایین‌آوردن <span class="num">2</span> ثانیه‌ای.</span></span></div>
+      <div class="ex"><span class="name">پشت بازو بالای سر کابل <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست آنتاگونیست با جلو بازو شیب‌دار</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> اولویت پشت بازو: پژوهش Maeo (2023، با MRI) رشد کل پشت بازو را بالای سر <span class="num">+19.9%</span> در برابر <span class="num">+13.9%</span> پوش‌دان نشان داد، چون سر بلند در کشش کامل کار می‌کند. حدود دوسوم حجم بازو پشت بازوست.</span></span></div>
+      <div class="ex"><span class="name">جلو بازو دمبل شیب‌دار (اینکلاین کرل، نیمکت <span class="num">45-60</span> درجه) <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با پشت بازو بالای سر؛ ست آخر + تکرار نیمه در کشش (تنها فینیشر هفته جلو بازو)</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> بازو پشت بدن و سر بلند جلو بازو در طول بلند؛ باز شدن کامل آرنج در هر تکرار، بدون تاب شانه.</span></span></div>
     </div>
   </section>
 
-  <!-- ===== LOWER A ===== -->
   <section>
-    <h2>یکشنبه — پایین‌تنه A (تمرکز: چهارسر) — <span class="num">22</span> ست، حدود <span class="num">90</span> دقیقه</h2>
+    <h2>یکشنبه — پایین‌تنه A (چهارسر + هینج + فیله) — <span class="num">20</span> ست با شکم کوتاه، حدود <span class="num">90</span> دقیقه</h2>
     <div class="exlist">
-      <div class="ex">
-        <span class="name">بلت اسکوات (اگر نبود: هک اسکوات) <span class="tag back">بدون بار محوری</span></span>
-        <span class="scheme"><span class="num">4×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span>، هرگز <span class="num">0</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>جایگزین اصلی اسکوات هالتر: در بلت اسکوات بار از لگن آویزان است و فشار روی ستون فقرات تقریباً صفر می‌شود؛ در هک اسکوات پشت تکیه‌گاه دارد. متاآنالیز Haugen (2023) رشد عضله دستگاه و وزنه آزاد را برابر نشان داد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پرس پا <span class="num">45</span> درجه، پا وسط صفحه</span>
-        <span class="scheme"><span class="num">3×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span>، هرگز <span class="num">0</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>عمق را همان‌جا قطع کن که لگن شروع به جداشدن از پد می‌کند (حدود <span class="num">90</span> درجه زانو)؛ پرس پای تا زانو-به-سینه یعنی خم‌شدن کمر زیر صدها کیلو بار — دقیقاً پوسچر خطرناک برای دیسک. کمر در تمام ست چسبیده به پد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">جلو پا دستگاه</span>
-        <span class="scheme"><span class="num">2×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>حذف‌شدنی نیست: اسکوات و پرس پا عضله راست رانی (وسط چهارسر) را کم تمرین می‌دهند، جلو پا تنها حرکتی است که آن را کامل می‌گیرد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">ددلیفت رومانیایی دمبل، تا وسط ساق</span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، هرگز <span class="num">0</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>تمپو <span class="num">3-1-1-0</span>: پایین‌رفتن <span class="num">3</span> ثانیه‌ای. فقط تا وسط ساق پایین برو، نه تا زمین؛ کمر خنثی. سبک شروع کن و فقط وقتی سنگین‌تر شو که حین تمرین و <span class="num">24</span> ساعت بعدش کاملاً بدون درد باشی.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پشت پا نشسته (سیتد لگ کرل)</span>
-        <span class="scheme"><span class="num">3×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>نشسته عمداً انتخاب شده: پژوهش Maeo (2021، با MRI) رشد پشت پا را در حالت نشسته <span class="num">+14%</span> در برابر <span class="num">+9%</span> خوابیده نشان داد، چون لگن خم است و پشت پا در طول بلندتری کار می‌کند.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">ساق ایستاده</span>
-        <span class="scheme"><span class="num">4×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>زانو صاف (عضله دوقلو)، کشش کامل در پایین‌ترین نقطه و برگشت کنترل‌شده.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">اب‌ویل (رول‌اوت شکم)</span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>ضدکشش (anti-extension): شکم یاد می‌گیرد جلوی قوس کمر را بگیرد. به محض اینکه فرم به هم ریخت ست تمام است. کرانچ و درازنشست با وزنه در این برنامه نیست؛ خم‌کردن مکرر ستون فقرات زیر بار برای دیسک تو انتخاب خوبی نیست.</span></span>
-      </div>
+      <div class="ex"><span class="name">هک اسکوات عمیق</span><span class="scheme"><span class="num">1×6-10 + 2×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>ست تاپ + <span class="num">2</span> بک‌آف</b></span><span>شدت: <b>تاپ <span class="num">RIR 1-2</span>، بک‌آف <span class="num">RIR 2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> الگوی اسکوات دستگاهی با تلاش برابر، رشد چهارسرش هم‌اندازه وزنه آزاد است و تا نزدیک ناتوانی امن می‌شود رفت. عمیق برو، پایین مکث <span class="num">1</span> ثانیه‌ای، زانو در راستای پنجه.</span></span></div>
+      <div class="ex"><span class="name">ددلیفت رومانیایی دمبل</span><span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> هینج بارگذاری‌شده هفته: پشت پا و باسن در طول بلند، فیله کمر ایزومتریک. لگن عقب، دمبل چسبیده به پا، پایین‌رفتن <span class="num">3</span> ثانیه‌ای تا کشش پشت پا — نه تا زمین. بند لیفت آزاد است.</span></span></div>
+      <div class="ex"><span class="name">جلو پا دستگاه</span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست آنتاگونیست با پشت پا نشسته؛ ست آخر تکرار نیمه در کشش</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> اجباری است: راست رانی (وسط چهارسر) از هک و پرس پا تقریباً رشد نمی‌کند (<span class="num">+1.1%</span> در برابر <span class="num">+13.2%</span> جلو پا در پژوهش MRI)؛ جلو پا هر چهار سر را می‌سازد. صندلی عقب، کشش کامل پایین، مکث بالا.</span></span></div>
+      <div class="ex"><span class="name">پشت پا نشسته (سیتد لگ کرل)</span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با جلو پا</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> نشسته عمدی است: Maeo (2021، MRI) رشد پشت پا را نشسته <span class="num">+14%</span> در برابر <span class="num">+9%</span> خوابیده نشان داد، چون لگن خم یعنی عضله در طول بلند.</span></span></div>
+      <div class="ex"><span class="name">اکستنشن کمر <span class="num">45</span> درجه (فیله کمر) <span class="tag pri">نقطه ضعف</span></span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> مستقیم برای فیله ضعیفت، با فشار ستون فقرات کمتر از هینج سنگین. پد روی لگن، ستون خنثی، با باسن و فیله تا راستای بدن بالا بیا — بالاتر قوس نده. پایین‌رفتن <span class="num">2-3</span> ثانیه‌ای و مکث پایین؛ وقتی وزن بدن راحت شد صفحه بغل کن.</span></span></div>
+      <div class="ex"><span class="name">ساق ایستاده</span><span class="scheme"><span class="num">3×8-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> زانو صاف یعنی عضله دوقلو؛ کشش کامل پایین با مکث، بدون فنر.</span></span></div>
+      <div class="ex"><span class="name">کرانچ کابل زانوزده <span class="tag abs">شکم کوتاه</span></span><span class="scheme"><span class="num">2×8-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> شکم مثل هر عضله‌ای با بار و پیشرفت ساخته می‌شود؛ لگن قفل، دنده‌ها به سمت لگن، بازدم و مکث در انقباض، کشش کامل بالا.</span></span></div>
     </div>
   </section>
 
-  <!-- ===== UPPER B ===== -->
   <section>
-    <h2>سه‌شنبه — بالاتنه B (تمرکز: پرس + سرشانه جانبی) — <span class="num">26</span> ست، حدود <span class="num">100</span> دقیقه</h2>
+    <h2>دوشنبه — هوازی + شکم کامل — حدود <span class="num">60</span> دقیقه</h2>
+    <p>هوازی در حجم درست عضله نمی‌خورد: متاآنالیز Schumann (2022، <span class="num">43</span> پژوهش) اثر هوازی بر رشد عضله را تقریباً صفر نشان داد. خطر واقعی در حجم، کم خوردن و خستگی پاست — برای همین کم‌ضربه است، روز جدا از پاست و کالری‌اش را پس می‌خوری. کالری امروز حدود <span class="num">2300 kcal</span>، پروتئین حدود <span class="num">135 g</span> و قدم روزانه <span class="num">7,000</span> تا <span class="num">10,000</span>.</p>
     <div class="exlist">
-      <div class="ex">
-        <span class="name">پرس سرشانه دمبل نشسته</span>
-        <span class="scheme"><span class="num">3×6-10</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>فقط <span class="num">3</span> ست مستقیم برای سرشانه جلو؛ چون از قبل بهترین عضله توست و از همه پرس‌ها کار غیرمستقیم زیادی می‌گیرد. فرانت ریز (نشر از جلو) اصلاً در برنامه نیست.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پرس بالا سینه دمبل، شیب <span class="num">30</span> درجه <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>دومین جلسه بالای سینه هفته؛ همان شیب <span class="num">30</span> درجه شنبه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پرس سینه تخت دستگاه</span>
-        <span class="scheme"><span class="num">2×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>دستگاه پایدار است و بدون یار تمرینی هم می‌شود ست آخر را تا <span class="num">RIR 1</span> برد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">فلای کابل پایین به بالا</span>
-        <span class="scheme"><span class="num">2×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>قرقره‌ها پایین و دست‌ها به سمت بالا و داخل؛ خط کشش با جهت الیاف بالای سینه یکی است و کابل در بالای حرکت هم کشش را نگه می‌دارد، جایی که دمبل شل می‌شود.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">لت پول‌دان یا بارفیکس دست خنثی <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">3×6-10</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90 s - 2 min</span></b></span><span>اگر بارفیکس در این بازه تکرار سخت شد، از دستگاه کمکی یا کش استفاده کن تا در بازه بمانی. تاب خوردن و کیپینگ ممنوع؛ از میله با پریدن پایین نیا، پله‌پله پایین بیا.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پارویی کابل نشسته، دست جمع و آرنج پایین</span>
-        <span class="scheme"><span class="num">3×10-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90 s - 2 min</span></b></span><span>دست جمع و زاویه پایین بازو هم لت را خوب درگیر می‌کند و هم ضخامت پشت را می‌سازد؛ تنه ثابت، بدون پرتاب بدن.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">نشر جانب دمبل نشسته <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">4×12-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>نشسته تا تاب و مومنتوم حذف شود. وزنه‌ای که مجبورت کند با ذوزنقه‌ای (کول) بکشی، برای سرشانه جانبی سنگین است.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">فلای معکوس دستگاه (ریورس پک دک)</span>
-        <span class="scheme"><span class="num">2×12-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>سرشانه پشتی؛ هم فرم شانه را کامل می‌کند هم به پوسچر کمک می‌کند.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">جلو بازو کابل</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>آرنج ثابت کنار بدن.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پشت بازو طناب (پوش‌دان)</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>در انتهای حرکت طناب را از هم باز کن.</span></span>
-      </div>
+      <div class="ex"><span class="name">کرانچ کابل زانوزده <span class="tag abs">شکم</span></span><span class="scheme"><span class="num">4×8-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> حرکت اصلی شکم با بار قابل پیشرفت؛ خم شدن ستون + چرخش لگن به عقب. وقتی هر چهار ست سقف تکرار را زد، یک پین وزنه بالا.</span></span></div>
+      <div class="ex"><span class="name">بالا آوردن زانو/پا آویزان با چرخش لگن <span class="tag abs">شکم</span></span><span class="scheme"><span class="num">3×8-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> در انتها لگن را به بالا بچرخان، نه فقط پا را بالا بیاور؛ بدون تاب. حرکت «پایین شکم» جداگانه‌ای وجود ندارد — راست شکمی یک عضله است و با خم شدن کامل + چرخش لگن ساخته می‌شود.</span></span></div>
+      <div class="ex"><span class="name">پالوف پرس <span class="tag abs">شکم</span></span><span class="scheme"><span class="num">2×12</span> هر طرف</span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> ضدچرخش، میان‌تنه را برای همه حرکت‌های سنگین قوی می‌کند؛ پهلو با بار سنگین تمرین نمی‌شود تا کمر پهن نشود.</span></span></div>
+      <div class="ex"><span class="name">هوازی زون <span class="num">2</span>: پیاده‌روی شیب‌دار یا دوچرخه <span class="tag abs">هوازی</span></span><span class="scheme"><span class="num">25-40 min</span></span>
+        <span class="meta"><span>شیب تردمیل: <b><span class="num">10-15%</span></b></span><span>سرعت: <b><span class="num">5-5.5 km/h</span></b></span><span class="why"><b>چرا این حرکت؟</b> شدت درست یعنی بتوانی جمله‌های کوتاه حرف بزنی (حدود <span class="num">60-70%</span> ضربان بیشینه). بدون گرفتن دستگیره‌ها. هفته اول <span class="num">25-30</span> دقیقه شروع کن و تا <span class="num">40</span> دقیقه بالا برو. اگر خواستی، فارمرز کری <span class="num">3×40 m</span> هم این روز جا می‌شود.</span></span></div>
+    </div>
+    <p style="margin-top:12px"><b>حقیقت شکم، صادقانه:</b> این تمرین‌ها عضله شکم را ضخیم می‌کنند تا وقتی لایه چربی نازک شد سیکس‌پک مثل دوران خوبت دیده شود؛ اما چربی و پوست پایین شکم با حرکت شکم آب نمی‌شود — کاهش چربی موضعی ثابت نشده است. خوش‌فرم شدن شکم تو = این عضله‌سازی + رژیم و کالری شمرده‌شده + قدم <span class="num">7,000</span> تا <span class="num">10,000</span> + همین هوازی. هر چهار تا با هم.</p>
+  </section>
+  <section>
+    <h2>سه‌شنبه — بالاتنه B (بالای سینه دمبل + بارفیکس + بازو) — <span class="num">22</span> ست، حدود <span class="num">90</span> دقیقه</h2>
+    <div class="exlist">
+      <div class="ex"><span class="name">پرس بالا سینه دمبل، شیب دقیقاً <span class="num">30</span> درجه <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> اول جلسه و دومین بار بالای سینه در هفته، این بار دمبل برای دامنه و کشش بیشتر. اگر روزی وقت داشتی و خواستی پرس سرشانه بزنی، <span class="num">2×8-12</span> جای فلای پنجشنبه می‌نشیند، نه اضافه بر آن — سرشانه جلو بهترین عضله توست.</span></span></div>
+      <div class="ex"><span class="name">بارفیکس/چین‌آپ (با کمربند وزنه اگر <span class="num">6-12</span> تکرار تمیز می‌زنی) یا لت پول‌دان دست خنثی <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×6-12</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> بلافاصله بعد از پرس بالا سینه؛ دومین کشش عمودی هفته برای پهنای لت؛ فعالیت لت بارفیکس و پول‌دان مشابه است، پس هرکدام را محکم‌تر و تمیزتر می‌زنی همان. کشش کامل پایین، بدون تاب.</span></span></div>
+      <div class="ex"><span class="name">پارویی کابل نشسته یا سینه‌تکیه، آرنج <span class="num">45-60</span> درجه</span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> آرنج بازتر یعنی وسط پشت و سرشانه پشتی (ضخامت)، مکمل پارویی آرنج‌چسبیده شنبه. نسبت کشش هفته حدود <span class="num">60:40</span> عمودی به افقی است، چون پهنا اولویت توست.</span></span></div>
+      <div class="ex"><span class="name">فلای کابل پایین به بالا <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> حجم بالای سینه بدون خستگی پرس سنگین؛ مکث در کشش کامل.</span></span></div>
+      <div class="ex"><span class="name">نشر جانب دمبل یا دستگاه <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> دومین برخورد سرشانه جانبی؛ فرکانس <span class="num">3</span> بار در هفته از یک جلسه قهرمانی بهتر است. کمی جلو خم شو، با آرنج هدایت کن.</span></span></div>
+      <div class="ex"><span class="name">پشت بازو پوش‌دان طناب یا میله <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست آنتاگونیست با جلو بازو لاری</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> سرهای جانبی و میانی پشت بازو با بار سنگین‌تر؛ مکمل بالای سر شنبه و پنجشنبه.</span></span></div>
+      <div class="ex"><span class="name">جلو بازو لاری (پریچر کرل) دستگاه یا دمبل <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×8-12</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با پوش‌دان</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> شانه جلو و اجرای کاملاً سخت‌گیرانه با بار در پایین دامنه؛ پژوهش مقایسه‌ای نشان داد شیب‌دار و لاری هرکدام بخشی را بهتر می‌سازند — برای همین هر دو در هفته‌اند، نه یکی.</span></span></div>
     </div>
   </section>
 
-  <!-- ===== LOWER B ===== -->
   <section>
-    <h2>چهارشنبه — پایین‌تنه B (تمرکز: هینج + باسن + تک‌پا) — <span class="num">23</span> ست، حدود <span class="num">95</span> دقیقه</h2>
+    <h2>چهارشنبه — پایین‌تنه B (بلغاری + پرس پا + باسن + فیله) — <span class="num">20</span> ست، حدود <span class="num">90</span> دقیقه</h2>
     <div class="exlist">
-      <div class="ex">
-        <span class="name">اسکوات بلغاری دمبل (دمبل‌ها کنار بدن)</span>
-        <span class="scheme"><span class="num">3×8-12</span> هر پا</span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span>، هرگز <span class="num">0</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>چهارسر و باسن را با حدود یک‌سوم بار اسکوات دوپا کامل درگیر می‌کند، بدون هیچ میله‌ای روی ستون فقرات (Mackey &amp; Riemann 2021). هر پا جدا شمرده می‌شود.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پرس پا، پا بالا روی صفحه (یا هک اسکوات)</span>
-        <span class="scheme"><span class="num">2×10-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span>، هرگز <span class="num">0</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>پای بالاتر یعنی سهم بیشتر باسن و لگن. قانون عمق مثل یکشنبه: توقف قبل از جداشدن لگن از پد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">جلو پا دستگاه</span>
-        <span class="scheme"><span class="num">2×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>بالا <span class="num">1</span> ثانیه مکث و انقباض.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">ترپ‌بار ددلیفت، دسته‌بلند <span class="tag back">فقط با معیارهای برگشت</span></span>
-        <span class="scheme"><span class="num">3×6-10</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2-3</span> همیشه، هرگز تا ناتوانی</b></span><span>استراحت: <b><span class="num">3 min</span></b></span><span>فقط وقتی معیارهای بخش «برگشت مرحله‌ای» کامل شده باشد؛ بار در مرکز بدن است، تنه صاف‌تر می‌ماند و گشتاور کمر و باسن از ددلیفت معمولی کمتر است (Swinton 2011). اگر هنوز به این مرحله نرسیده‌ای، این خانه با هیپ تراست <span class="num">3×8-12</span> پر می‌شود و ست‌های هیپ تراست پایین دوبرابر نمی‌شود.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پشت پا نشسته (سیتد لگ کرل)</span>
-        <span class="scheme"><span class="num">3×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>برگشت وزنه آرام، حداقل <span class="num">2</span> ثانیه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">هیپ تراست هالتر</span>
-        <span class="scheme"><span class="num">3×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>باسن را در کوتاه‌ترین طولش بار می‌دهد و مکمل کارهای کششی بالاست؛ پژوهش Plotkin (2023) رشد باسنش را هم‌اندازه اسکوات نشان داد. باسن قوی برای اصلاح لگن به جلو خم‌شده هم لازم است.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">ساق نشسته</span>
-        <span class="scheme"><span class="num">4×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>زانو خم یعنی عضله نعلی (سولئوس)؛ مکمل ساق ایستاده یکشنبه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پالوف پرس</span>
-        <span class="scheme"><span class="num">3×10-12</span> هر طرف</span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60 s</span></b></span><span>ضدچرخش (anti-rotation): میان‌تنه یاد می‌گیرد در برابر چرخش مقاومت کند، بدون خم و چرخش بارگذاری‌شده ستون فقرات.</span></span>
-      </div>
+      <div class="ex"><span class="name">اسکوات بلغاری دمبل، تنه صاف</span><span class="scheme"><span class="num">3×8-12</span> هر پا</span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> چهارسر و باسن تک‌پا با حدود نصف بار و فشار ستون کمتر؛ عدم تقارن دو پا را هم اصلاح می‌کند. از پای ضعیف‌تر شروع کن و تکرارش را برای پای دیگر سقف بگذار.</span></span></div>
+      <div class="ex"><span class="name">پرس پا عمیق، پا پایین-متوسط روی صفحه</span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> خم شدن عمیق زانو یعنی چهارسر در طول بلند؛ لگن روی پد می‌ماند و زانو به داخل نمی‌ریزد.</span></span></div>
+      <div class="ex"><span class="name">هیپ تراست هالتر یا دستگاه</span><span class="scheme"><span class="num">3×8-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span class="why"><b>چرا این حرکت؟</b> پژوهش Plotkin (2023، MRI) رشد باسن هیپ تراست را هم‌اندازه اسکوات نشان داد؛ بهترین بارگذاری باسن در وضعیت کوتاه و مکمل RDL (طول بلند). بالای حرکت مکث و انقباض کامل.</span></span></div>
+      <div class="ex"><span class="name">پشت پا نشسته (سیتد لگ کرل)</span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست آنتاگونیست با جلو پا</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> دومین جلسه پشت پا در طول بلند، این بار تکرار بالاتر.</span></span></div>
+      <div class="ex"><span class="name">جلو پا دستگاه</span><span class="scheme"><span class="num">2×12-20</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با پشت پا نشسته؛ ست آخر رست-پاز (فینیشر هفته چهارسر)</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> راست رانی فقط با جلو پا کامل ساخته می‌شود؛ دستگاه جای امن رست-پاز است.</span></span></div>
+      <div class="ex"><span class="name">اکستنشن کمر <span class="num">45</span> درجه (فیله کمر) <span class="tag pri">نقطه ضعف</span></span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> دومین جلسه مستقیم فیله در هفته؛ پیشرفت اول با تکرار، بعد با صفحه‌ای که بغل می‌کنی — فرم همیشه جلوتر از وزنه.</span></span></div>
+      <div class="ex"><span class="name">ساق نشسته</span><span class="scheme"><span class="num">3×12-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> زانو خم یعنی عضله نعلی؛ مکمل ساق ایستاده یکشنبه. اگر وقت بود فلای معکوس سرشانه پشتی <span class="num">2×15-20</span> هم این روز جا می‌شود.</span></span></div>
     </div>
   </section>
 
-  <!-- ===== WEAK-POINT DAY ===== -->
   <section>
-    <h2>پنجشنبه — روز نقاط ضعف (بالای سینه + لت + سرشانه جانبی + بازو) — <span class="num">21</span> ست، حدود <span class="num">70</span> دقیقه</h2>
-    <p>سومین برخورد هفتگی سه نقطه ضعف تو، با بار سبک و بدون هیچ بار محوری روی ستون فقرات — فقط کابل، دستگاه و دمبل. این روز قرار نیست لهت کند؛ قرار است ست‌های باکیفیت اضافه کند وقتی عضله‌ها تازه‌اند.</p>
+    <h2>پنجشنبه — روز نقاط ضعف (سرشانه جانبی + بالای سینه + لت + بازو) — حدود <span class="num">20</span> ست، حدود <span class="num">80</span> دقیقه</h2>
+    <p>سومین برخورد هفتگی نقاط ضعف، نه یک روز بالاتنه کامل دوم. ست‌ها باکیفیت و بیشترشان <span class="num">RIR 1-2</span> می‌مانند؛ فقط فینیشرها به ناتوانی می‌رسند و فردایش جمعه استراحت کامل است.</p>
     <div class="exlist">
-      <div class="ex">
-        <span class="name">پرس بالا سینه دمبل، شیب <span class="num">30</span> درجه <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">2×8-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 2</span>، ست آخر <span class="num">1-2</span></b></span><span>استراحت: <b><span class="num">2-3 min</span></b></span><span>همان شیب و همان اجرای شنبه و سه‌شنبه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">فلای کابل بالا سینه، پایین به بالا <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">2×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>نیمکت شیب <span class="num">30</span> درجه و قرقره‌ها پایین؛ خط کشش در راستای الیاف بالای سینه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">لت پول‌دان تک‌دست، زانوزده کنار کابل <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">3×10-12</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">90 s - 2 min</span></b></span><span>آرنج را از بالای سر تا کنار لگن بکش؛ تک‌دست بودن نمی‌گذارد سمت قوی‌تر جور سمت ضعیف را بکشد و حس هر لت جدا جا می‌افتد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پول‌دان دست صاف (استریت‌آرم) <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">3×12-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>جلو بازو از حرکت حذف می‌شود و لت در دامنه بلندِ بالای سر تا لگن به‌تنهایی کار می‌کند.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">نشر جانب کابل، تکیه به بیرون <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">3×12-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>تکیه‌دادن بدن به بیرون کشش را در تمام دامنه ثابت نگه می‌دارد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">نشر جانب دمبل نشسته <span class="tag pri">اولویت</span></span>
-        <span class="scheme"><span class="num">2×12-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>با این دو حرکت، سرشانه جانبی به <span class="num">13</span> ست مستقیم هفته می‌رسد.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">فیس پول</span>
-        <span class="scheme"><span class="num">2×15-20</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>سرشانه پشتی و تعادل شانه.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">جلو بازو دمبل شیب‌دار (اینکلاین کرل)</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>بازو پشت بدن قرار می‌گیرد و جلو بازو در طول بلند کار می‌کند.</span></span>
-      </div>
-      <div class="ex">
-        <span class="name">پشت بازو طناب (پوش‌دان)</span>
-        <span class="scheme"><span class="num">2×10-15</span></span>
-        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span> مجاز</b></span><span>استراحت: <b><span class="num">60-90 s</span></b></span><span>آخرین حرکت روز؛ سبک و تمیز تمامش کن.</span></span>
-      </div>
+      <div class="ex"><span class="name">نشر جانب کابل — مایو-رپس <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">12-20 + 3×3-5</span></span>
+        <span class="meta"><span>تکنیک: <b>مایو-رپس: ست فعال‌سازی تا <span class="num">RIR 1</span>، بعد <span class="num">3</span> مینی‌ست <span class="num">3-5</span> تکراری با استراحت زیر <span class="num">30 s</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از کل حرکت</b></span><span class="why"><b>چرا این حرکت؟</b> تنها فینیشر هفته سرشانه جانبی و وقت‌صرفه‌جو؛ معادل حدود <span class="num">3</span> ست سخت حسابش کن، نه <span class="num">4</span> ست جدا. در بخش ثبت، ست فعال‌سازی و مینی‌ست‌ها را در چهار ردیف بنویس.</span></span></div>
+      <div class="ex"><span class="name">پرس بالا سینه دستگاه شیب‌دار یا فلای کابل شیب‌دار <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>ست آخر + تکرار نیمه در کشش (تنها فینیشر هفته سینه)</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> سومین حجم بالای سینه هفته بدون خستگی پرس سنگین شنبه و سه‌شنبه.</span></span></div>
+      <div class="ex"><span class="name">پول‌دان دست صاف (استریت‌آرم) یا لت تک‌دست زانوزده <span class="tag pri">اولویت</span></span><span class="scheme"><span class="num">3×12-15</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> جلو بازو از حرکت حذف می‌شود و لت به‌تنهایی در دامنه بلند کار می‌کند؛ حجمش عمداً کم است چون شواهدش بیشتر EMG و آناتومی است تا پژوهش رشد.</span></span></div>
+      <div class="ex"><span class="name">پشت بازو بالای سر کابل <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست آنتاگونیست با جلو بازو بایزین/شیب‌دار</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> سر بلند پشت بازو در کشش، دومین بار در هفته — همان بخشی که به بازوی <span class="num">29 cm</span> حجم می‌دهد.</span></span></div>
+      <div class="ex"><span class="name">جلو بازو بایزین کابل (پشت به دستگاه) یا شیب‌دار دمبل <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">3×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با پشت بازو بالای سر</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> کشش ثابت کابل در طول بلند جلو بازو؛ چرخش کامل مچ (سوپینیشن) و باز شدن کامل آرنج.</span></span></div>
+      <div class="ex"><span class="name">جلو بازو چکشی دمبل <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">2×10-15</span></span>
+        <span class="meta"><span>تکنیک: <b>سوپرست با پوش‌دان دراپ‌ست</b></span><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> براکیالیس را می‌سازد که از زیر جلو بازو را بالا هل می‌دهد و به بازو ضخامت می‌دهد، به‌علاوه ساعد.</span></span></div>
+      <div class="ex"><span class="name">پشت بازو پوش‌دان — فینیشر دراپ‌ست <span class="tag arm">بازو</span></span><span class="scheme"><span class="num">2×10-15 + drop</span></span>
+        <span class="meta"><span>تکنیک: <b>ست آخر: بلافاصله <span class="num">20-30%</span> وزنه کمتر و ادامه تا نزدیک ناتوانی (تنها فینیشر هفته پشت بازو)</b></span><span>شدت: <b><span class="num">RIR 0-1</span></b></span><span>استراحت: <b><span class="num">90-120 s</span> بعد از هر جفت</b></span><span class="why"><b>چرا این حرکت؟</b> دراپ‌ست عضله را در <span class="num">2</span> دقیقه تمام می‌کند؛ چون خستگی‌اش بالاست فقط همین یک بار در هفته و فقط روی تک‌مفصلی است.</span></span></div>
+      <div class="ex"><span class="name">فلای معکوس کابل (سرشانه پشتی)</span><span class="scheme"><span class="num">3×15-20</span></span>
+        <span class="meta"><span>شدت: <b><span class="num">RIR 1-2</span>، ست آخر <span class="num">0-1</span></b></span><span>استراحت: <b><span class="num">60-120 s</span></b></span><span class="why"><b>چرا این حرکت؟</b> سرشانه پشتی و تعادل شانه و پوسچر؛ کابل در کشش هم بار دارد.</span></span></div>
     </div>
   </section>
-
-  <!-- ===== VOLUME ===== -->
   <section>
-    <h2>حجم هفتگی هر عضله (ست سخت مستقیم در هفته)</h2>
-    <p>«ست سخت» یعنی ست کاری با <span class="num">RIR 1</span> تا <span class="num">3</span>؛ ست‌های گرم‌کردن حساب نمی‌شوند. ستون «بازه پیشنهادی» از پژوهش حجم می‌آید: Schoenfeld (2017) نشان داد از <span class="num">10</span> ست در هفته به بالا رشد واضح‌تر می‌شود و Baz-Valle (2022) بازه <span class="num">12</span> تا <span class="num">20</span> ست را برای بیشتر عضله‌ها بهینه دانست — بالاتر از <span class="num">20</span> ست برای چهارسر و جلو بازو چیزی اضافه نکرد. ستون «این برنامه» عدد اوج بلوک (هفته <span class="num">4</span> و <span class="num">5</span>) است؛ هفته <span class="num">1</span> با حدود <span class="num">80%</span> آن شروع می‌شود.</p>
+    <h2>حجم هفتگی هر عضله — ست سخت مستقیم در هفته</h2>
+    <p>«ست سخت» یعنی ست کاری نزدیک ناتوانی؛ گرم‌کردن حساب نمی‌شود و کار غیرمستقیم (مثلاً جلو بازو در کشش‌ها) حدود نصف ست شمرده می‌شود. بازه‌ها از پژوهش دوز-پاسخ Pelland (2025/26، <span class="num">67</span> پژوهش، <span class="num">2058</span> نفر) می‌آیند: کارآمدترین بازه <span class="num">5-10</span> ست و <span class="num">11-18</span> ست هنوز مولد است، با بازده نزولی. این برنامه از کف بازه نقاط ضعف شروع می‌کند.</p>
     <table>
-      <tr><th>عضله</th><th>بازه پیشنهادی</th><th>این برنامه (اوج)</th><th>توضیح</th></tr>
-      <tr><td>سینه (کل)</td><td><span class="num">14-18</span></td><td><span class="num">18</span></td><td>از آن <span class="num">13</span> ست بالای سینه (شیب <span class="num">30</span> درجه یا پایین به بالا) و <span class="num">5</span> ست تخت — این یک بلوک اولویت‌بندی است، نه برای همیشه</td></tr>
-      <tr><td>پشت (کل)</td><td><span class="num">14-20</span></td><td><span class="num">19</span></td><td><span class="num">13</span> ست کشش عمودی (موتور پهنای لت) + <span class="num">6</span> ست پارویی</td></tr>
-      <tr><td>سرشانه جانبی</td><td><span class="num">12-16</span></td><td><span class="num">13</span></td><td>فقط مستقیم؛ در هر سه روز بالاتنه. پرس به‌تنهایی آن را نمی‌سازد</td></tr>
-      <tr><td>سرشانه جلو</td><td><span class="num">3-6</span> مستقیم</td><td><span class="num">3</span></td><td>بهترین عضله توست؛ از پرس‌ها کار غیرمستقیم زیادی می‌گیرد</td></tr>
-      <tr><td>سرشانه پشتی</td><td><span class="num">6-10</span></td><td><span class="num">6</span></td><td>فیس پول و فلای معکوس؛ پارویی‌ها هم کمک می‌کنند</td></tr>
-      <tr><td>جلو بازو</td><td><span class="num">6-10</span> مستقیم</td><td><span class="num">6</span></td><td>به‌علاوه حدود نصف ست برای هر ست کشش پشت (شمارش کسری Pelland 2026)</td></tr>
-      <tr><td>پشت بازو</td><td><span class="num">6-10</span> مستقیم</td><td><span class="num">6</span></td><td>به‌علاوه حدود نصف ست برای هر ست پرس</td></tr>
-      <tr><td>چهارسر ران</td><td><span class="num">12-16</span></td><td><span class="num">16</span></td><td>بلت/هک + پرس پا + جلو پا + بلغاری</td></tr>
-      <tr><td>پشت ران</td><td><span class="num">10-14</span></td><td><span class="num">12</span></td><td>RDL (کار لگن) + پشت پا نشسته (کار زانو) — هر دو لازم‌اند؛ اسکوات و پرس پا پشت پا را تقریباً رشد نمی‌دهند (Kubo 2019)</td></tr>
-      <tr><td>باسن</td><td><span class="num">8-12</span> مؤثر</td><td>حدود <span class="num">9-12</span></td><td>هیپ تراست + RDL + بلغاری + ترپ‌بار؛ این ست‌ها با چهارسر و پشت ران هم‌پوشانی دارند و جدا جمع نمی‌شوند</td></tr>
-      <tr><td>ساق</td><td><span class="num">8-12</span></td><td><span class="num">8</span></td><td>ایستاده (دوقلو) + نشسته (نعلی)</td></tr>
-      <tr><td>شکم</td><td><span class="num">6-10</span></td><td><span class="num">6</span></td><td>فقط ضدکشش و ضدچرخش: اب‌ویل و پالوف پرس</td></tr>
+      <tr><th>عضله</th><th>بازه هدف</th><th>این برنامه</th><th>توضیح</th></tr>
+      <tr><td>سینه (بیشترش بالای سینه)</td><td><span class="num">12-16</span></td><td><span class="num">14</span></td><td>پرس شیب‌دار شنبه و سه‌شنبه + فلای پایین به بالا + دستگاه شیب‌دار پنجشنبه</td></tr>
+      <tr><td>پشت و لت</td><td><span class="num">14-18</span></td><td><span class="num">15</span></td><td>کشش عمودی شنبه، سه‌شنبه و پنجشنبه + پارویی هر دو روز بالاتنه</td></tr>
+      <tr><td>سرشانه جانبی</td><td><span class="num">12-16</span></td><td>حدود <span class="num">10-11</span></td><td>کابل شنبه + دمبل سه‌شنبه + مایو-رپس پنجشنبه؛ کف بازه برای شروع، اولین نامزد اضافه کردن ست</td></tr>
+      <tr><td>جلو بازو</td><td><span class="num">10-14</span></td><td><span class="num">11</span></td><td>شیب‌دار + لاری + بایزین + چکشی، به‌علاوه کار غیرمستقیم کشش‌ها</td></tr>
+      <tr><td>پشت بازو</td><td><span class="num">10-14</span></td><td><span class="num">11</span></td><td>بالای سر دو بار + پوش‌دان دو بار، به‌علاوه کار غیرمستقیم پرس‌ها</td></tr>
+      <tr><td>چهارسر ران</td><td><span class="num">12-16</span></td><td><span class="num">14</span></td><td>هک + جلو پا دو بار + بلغاری + پرس پا</td></tr>
+      <tr><td>پشت ران</td><td><span class="num">10-14</span></td><td>حدود <span class="num">11</span></td><td>RDL + پشت پا نشسته هر دو روز پا + سهم هیپ تراست</td></tr>
+      <tr><td>شکم</td><td><span class="num">8-12</span></td><td><span class="num">11</span></td><td>دوشنبه جلسه کامل + یکشنبه کوتاه</td></tr>
+      <tr><td>فیله کمر</td><td><span class="num">6-9</span> مستقیم</td><td><span class="num">6</span></td><td>اکستنشن <span class="num">45</span> درجه هر دو روز پا + کار ایزومتریک RDL</td></tr>
+      <tr><td>سرشانه پشتی</td><td><span class="num">6-10</span></td><td><span class="num">6</span></td><td>فلای معکوس پنجشنبه + پارویی آرنج‌باز سه‌شنبه</td></tr>
+      <tr><td>ساق</td><td><span class="num">8-12</span></td><td><span class="num">6</span></td><td>ایستاده + نشسته؛ نگهداری، نه اولویت این بلوک</td></tr>
     </table>
-    <p style="margin-top:10px">قانون افزایش حجم: هر هفته حداکثر حدود <span class="num">1</span> ست به هر عضله و هرگز بیشتر از <span class="num">20%</span> جهش هفتگی. اگر ست تاپ یک عضله <span class="num">2</span> جلسه پشت سر هم ایستاد، حجمش را اضافه نکن — اول بار و اجرا را نگه دار و بازبینی کن. حجم بدون پیشرفت در وزنه یا تکرار، فقط خستگی است.</p>
-    <p><b>حقیقت شکم:</b> تمرین شکم چربی پایین شکم را آب نمی‌کند — کاهش چربی موضعی در پژوهش‌ها ثابت نشده است. کاری که تمرین شکم می‌کند این است: عضله را ضخیم‌تر و میان‌تنه را برای پوسچر و حرکت‌های سنگین قوی‌تر می‌کند. دوز این برنامه <span class="num">6</span> ست سخت در هفته است، نه هر روز صدها کرانچ.</p>
+    <p style="margin-top:10px">قانون افزایش: فقط وقتی عملکرد بالا می‌رود، کوفتگی تا جلسه بعد خوابیده و مفصل‌ها آرام‌اند، هر هفته حداکثر <span class="num">1</span> ست به <b>یک</b> عضله ضعیف اضافه کن. اگر ست تاپ یک عضله <span class="num">2</span> جلسه پشت سر هم افت کرد، حجمش را اضافه نکن.</p>
   </section>
 
-  <!-- ===== SQUAT / DEADLIFT RETURN ===== -->
   <section>
-    <h2>برگشت اسکوات و ددلیفت — معیارمحور و اختیاری</h2>
-    <p>در این برنامه اسکوات پشت هالتر و ددلیفت معمولی از زمین نیستند، چون برای هدف تو (عضله‌سازی و فرم V) هیچ عضله‌ای نیست که آن‌ها بسازند و جایگزین‌های بالا نسازند (Haugen 2023) — ولی بار محوری و ریسک خم‌شدن کمر زیر خستگی را دارند. برگشتشان «ممنوع ابدی» نیست؛ <b>معیارمحور</b> است، بدون تاریخ ثابت، و اگر هم هرگز برنگردند چیزی از هدفت کم نمی‌شود. ایده‌آل این است که فیزیوتراپیستی که سابقه‌ات را می‌شناسد هر مرحله را تأیید کند.</p>
-    <div class="stages">
-      <div class="stage">
-        <span class="n"><span class="num">1</span></span>
-        <h3>پیش‌شرط: چند هفته بدون علامت</h3>
-        <p>همه تمرین‌های فعلی پا — شامل RDL دمبل و اگر اضافه شده ترپ‌بار — برای چند هفته کاملاً بدون درد باشند؛ نه حین تمرین و نه در <span class="num">24</span> ساعت بعدش، و هیچ علامت پایی (درد، گزگز، بی‌حسی) نداشته باشی.</p>
+    <h2>سیستم پیشرفت و دی‌لود — دقیقاً چطور اجرا کنی</h2>
+    <div class="cols">
+      <div class="mini">
+        <h3>پیشرفت دوگانه (Double Progression)</h3>
+        <p>حرکت، ترتیب، استراحت و تمپو ثابت می‌ماند. با وزنه‌ای شروع کن که کف بازه تکرار را با <span class="num">RIR</span> هدف بزنی؛ وزنه ثابت و جلسه به جلسه تکرار اضافه می‌شود. وقتی <b>همه</b> ست‌ها سقف بازه را زدند، جلسه بعد کوچک‌ترین افزایش: بالاتنه <span class="num">+1-2.5 kg</span>، پایین‌تنه <span class="num">+2.5-5 kg</span>، کابل یک پین — و دوباره از کف بازه. مثال پرس بالا سینه دمبل <span class="num">3×8-12</span>: <span class="num">26 kg × 10, 9, 8</span> ← <span class="num">× 11, 10, 9</span> ← <span class="num">× 12, 12, 12</span> ← هفته بعد <span class="num">28 kg × 8, 8, 7</span>.</p>
       </div>
-      <div class="stage">
-        <span class="n"><span class="num">2</span></span>
-        <h3>تست تکنیک بدون بار سنگین</h3>
-        <p>هیپ‌هینج تمیز با چوب (تماس سه‌نقطه‌ای: سر، بالای پشت و دنبالچه در تمام حرکت حفظ شود) و گابلت اسکوات تا عمق کامل با ستون فقرات خنثی.</p>
+      <div class="mini">
+        <h3>ست تاپ + بک‌آف</h3>
+        <p>پرس بالا سینه شنبه، لت پول‌دان و هک اسکوات: اول ست تاپ سنگین (<span class="num">5-10</span> تکرار، <span class="num">RIR 1-2</span>)، بعد <span class="num">2</span> ست بک‌آف با <span class="num">10-15%</span> وزنه کمتر. اول تکرار ست تاپ را به سقف برسان، بعد وزنه را بالا ببر؛ بک‌آف‌ها دنبالش می‌آیند. برای این الگو پژوهش مستقیمی نیست — منطقش تنظیم خودکار بار است و ست تاپ عدد قابل مقایسه پیشرفت توست.</p>
       </div>
-      <div class="stage">
-        <span class="n"><span class="num">3</span></span>
-        <h3>پله‌ها، هر بار فقط یکی</h3>
-        <p>به این ترتیب: گابلت اسکوات ← اسکوات جلو یا سیفتی‌بار (بار محوری کمتر از اسکوات پشت) ← ترپ‌بار ددلیفت دسته‌بلند از روی بلوک ← اسکوات پشت / ددلیفت معمولی از پین یا زمین. شروع هر پله با حدود <span class="num">40%</span> تا <span class="num">50%</span> وزنه‌های قدیمی، با <span class="num">RIR 2-3</span> و حداکثر <span class="num">+2.5 kg</span> در هفته. ست همان لحظه‌ای تمام می‌شود که خنثی‌بودن کمر به هم می‌ریزد — ناتوانی فنی، نه عضلانی.</p>
+      <div class="mini">
+        <h3>فینیشرها — دوز دقیق</h3>
+        <p>رست-پاز: ست تا <span class="num">RIR 0-1</span>، <span class="num">15-20</span> ثانیه استراحت، مینی‌ست‌های <span class="num">2-4</span> تکراری. دراپ‌ست: بلافاصله <span class="num">20-30%</span> سبک‌تر و ادامه. تکرار نیمه در کشش: بعد از آخرین تکرار کامل، <span class="num">4-8</span> نیم‌تکرار در نیمه کشیده دامنه. هر عضله ضعیف هفته‌ای فقط <b>یک</b> فینیشر دارد و جایش در برنامه مشخص است؛ اگر تکنیکی جلسه بعد را خراب کرد، آن خستگی بود نه محرک رشد.</p>
       </div>
-      <div class="stage">
-        <span class="n"><span class="num">4</span></span>
-        <h3>قانون برگشت به عقب</h3>
-        <p>با برگشتن هر درد یا گزگز پا، حداقل <span class="num">2</span> هفته یک پله برگرد عقب. عجله‌ای در کار نیست؛ این پله‌ها ماه‌ها هم طول بکشند، تمرین اصلی پا با بلت اسکوات، پرس پا و بلغاری کامل انجام می‌شود.</p>
+      <div class="mini">
+        <h3>دی‌لود واکنشی، نه تقویمی</h3>
+        <p>هر <span class="num">5-8</span> هفته <b>یا</b> وقتی نشانه‌ها آمدند: عملکرد <span class="num">2</span> جلسه پشت سر هم پایین، کوفتگی بیش از <span class="num">72</span> ساعت، درد مفصل و تاندون رو به بالا، خواب و اشتها و انگیزه پایین. دی‌لود یعنی همان روزها و حرکت‌ها با حدود <span class="num">50%</span> ست‌ها، وزنه <span class="num">10-20%</span> کمتر یا همان وزنه با <span class="num">RIR 3-4</span>، بدون هیچ فینیشری و هوازی سبک. هفته کامل تعطیل نکن: در تنها پژوهش روی تمرین‌کرده‌ها (Coleman 2024) هفته تعطیل قدرت را کم کرد ولی هفته سبک چیزی از رشد کم نکرد.</p>
+      </div>
+      <div class="mini">
+        <h3>ایستادن پیشرفت</h3>
+        <p>اگر حرکتی <span class="num">2-3</span> جلسه نه تکرارش بالا رفت نه وزنه‌اش و اجرا و <span class="num">RIR</span> صادقانه بود: اول خواب، غذا و مازاد کالری را چک کن، بعد فقط <b>یک</b> تغییر — <span class="num">1</span> ست اضافه، یا تعویض گونه حرکت، یا دی‌لود — و <span class="num">3-4</span> هفته قضاوتش کن.</p>
+      </div>
+      <div class="mini">
+        <h3>گرم‌کردن و ثبت</h3>
+        <p>قبل از حرکت اول هر روز وزنه: <span class="num">5-10</span> دقیقه گرم‌کردن عمومی + <span class="num">2-3</span> ست پلکانی روی حرکت اول (حدود <span class="num">50%</span>، <span class="num">70%</span> و <span class="num">85%</span> وزنه ست تاپ، تکرار کم). ست تاپ پرس بالا سینه، لت پول‌دان و هک اسکوات را هر جلسه در بخش ثبت بنویس؛ اگر این عددها بالا بروند و کمر ثابت بماند، برنامه در مسیر درست است.</p>
       </div>
     </div>
-    <h3 style="margin-top:16px">قانون توقف — قانون خودت، بدون استثنا</h3>
-    <ul>
-      <li>با هر <b>درد پا، گزگز، بی‌حسی یا درد تیرکشنده</b>، یا کمردرد بالاتر از <b><span class="num">3</span> از <span class="num">10</span></b> حین یا بعد از ست: ست همان‌جا تمام می‌شود و آن حرکت برای آن روز کنار گذاشته می‌شود. «از روش رد شو» برای علائم عصبی وجود ندارد.</li>
-      <li>روی حرکت‌های برگشتی سقف شدت <b><span class="num">RIR 2-3</span></b> است و افزایش وزنه حداکثر <b><span class="num">+2.5 kg</span> در هفته</b>.</li>
-      <li>از گرد کردن کمر زیر بار و از بار محوری سنگین در حالت خستگی دوری کن.</li>
-    </ul>
+    <h3 style="margin-top:16px">بازه تکرار، RIR و استراحت بر اساس نوع حرکت</h3>
+    <table>
+      <tr><th>نوع حرکت</th><th>تکرار</th><th>RIR</th><th>استراحت</th></tr>
+      <tr><td>اصلی چندمفصلی (پرس بالا سینه، هک، پول‌دان، بارفیکس)</td><td><span class="num">5-10</span></td><td>تاپ <span class="num">1-2</span>، بک‌آف <span class="num">2</span></td><td><span class="num">2-3 min</span></td></tr>
+      <tr><td>چندمفصلی دوم (بلغاری، RDL، پرس پا، هیپ تراست، پارویی)</td><td><span class="num">8-15</span></td><td><span class="num">1-2</span></td><td><span class="num">90 s - 3 min</span></td></tr>
+      <tr><td>تک‌مفصلی (نشر، بازو، فلای، جلو/پشت پا، ساق، فیله)</td><td><span class="num">10-20</span></td><td><span class="num">1-2</span>؛ <span class="num">0-1</span> فقط ست آخر</td><td><span class="num">60-120 s</span></td></tr>
+      <tr><td>شکم</td><td><span class="num">8-15</span></td><td><span class="num">1-2</span>؛ کرانچ ست آخر <span class="num">0-1</span></td><td><span class="num">60 s</span></td></tr>
+    </table>
   </section>
 
-  <!-- ===== RED FLAGS ===== -->
-  <section class="warn">
-    <h2>علائم خطر — تمرین را قطع کن و فوری به پزشک مراجعه کن</h2>
-    <ul>
-      <li>از دست دادن کنترل ادرار یا مدفوع، یا بی‌حسی در ناحیه بین پاها و داخل ران‌ها (بی‌حسی زینی) — اورژانس جراحی است.</li>
-      <li>ضعف پیش‌رونده پا یا افتادگی مچ پا (ناتوانی در بلند کردن جلوی پا یا راه رفتن روی پاشنه و پنجه).</li>
-      <li>درد، بی‌حسی یا گزگز هم‌زمان در <b>هر دو پا</b>.</li>
-      <li>درد تیرکشنده پا که روزبه‌روز بدتر می‌شود و هیچ وضعیت راحتی ندارد.</li>
-      <li>درد شبانه‌ای که از خواب بیدارت می‌کند، درد ثابت که با تغییر وضعیت آرام نمی‌شود، یا درد بعد از ضربه شدید؛ همچنین تب، کاهش وزن بی‌دلیل یا سابقه سرطان همراه با کمردرد جدید.</li>
-    </ul>
-  </section>
-
-  <!-- ===== POSTURE ===== -->
   <section>
     <h2>روتین پوسچر — <span class="num">10</span> تا <span class="num">15</span> دقیقه، هفته‌ای <span class="num">3</span> تا <span class="num">5</span> بار</h2>
-    <p>سر جلو، شانه گرد و لگن به جلو خم‌شده (که شکم را جلوتر نشان می‌دهد) با نشستن طولانی بدتر می‌شود. این روتین را می‌توانی آخر جلسه تمرین یا پخش‌شده در طول روز کاری انجام بدهی. انتظار واقع‌بینانه: صاف‌تر شدن پروفایل بدن از بغل در چند هفته؛ این روتین چربی کم نمی‌کند و سانتیمتر از کمر کم نمی‌کند — کارش چیدن درست دنده و لگن روی هم است.</p>
+    <p>سر جلو و شانه گردت در عکس‌ها مشخص است و نشستن طولانی سر کار بدترش می‌کند. آخر جلسه یا پخش‌شده در روز کاری انجامش بده؛ انتظار واقع‌بینانه صاف‌تر شدن پروفایل بدن از بغل در چند هفته است — چربی کم نمی‌کند، دنده و لگن را درست روی هم می‌چیند تا شکم کمتر جلو دیده شود.</p>
     <table>
       <tr><th>حرکت</th><th>دوز</th><th>برای چی</th></tr>
-      <tr><td>چین تاک (جمع کردن چانه) و تقویت خم‌کننده‌های عمقی گردن</td><td><span class="num">2×10</span></td><td>سر جلو</td></tr>
+      <tr><td>چین تاک (جمع کردن چانه)</td><td><span class="num">2×10</span></td><td>سر جلو</td></tr>
       <tr><td>کشش سینه کوچک روی چارچوب در</td><td><span class="num">2×30 s</span></td><td>شانه گرد</td></tr>
       <tr><td>بالا آوردن Y درازکش (تراپ پایین)</td><td><span class="num">2×12</span></td><td>شانه گرد و سر جلو</td></tr>
       <tr><td>پول‌اپارت با کش</td><td><span class="num">2×15</span></td><td>پشت شانه و بین دو کتف</td></tr>
       <tr><td>اسلاید دیواری سراتوس</td><td><span class="num">2×10</span></td><td>کنترل کتف</td></tr>
-      <tr><td>کشش خم‌کننده لگن (لانج زانوزده / کاناپه‌ای)</td><td><span class="num">2×30 s</span> هر طرف</td><td>لگن به جلو خم‌شده</td></tr>
+      <tr><td>کشش خم‌کننده لگن (لانج زانوزده)</td><td><span class="num">2×30 s</span> هر طرف</td><td>لگن به جلو خم‌شده</td></tr>
       <tr><td>ددباگ</td><td><span class="num">2×8</span> هر طرف</td><td>شکم عمیق و چیدن لگن</td></tr>
-      <tr><td>تنفس <span class="num">90-90</span> (خوابیده، لگن و زانو <span class="num">90</span> درجه، بازدم طولانی و آرام)</td><td><span class="num">2×5</span> نفس</td><td>چیدن دنده روی لگن</td></tr>
+      <tr><td>تنفس <span class="num">90-90</span> (بازدم طولانی و آرام)</td><td><span class="num">2×5</span> نفس</td><td>چیدن دنده روی لگن</td></tr>
     </table>
-    <p style="margin-top:10px">مهم‌ترین عادت پوسچر، نگه داشتن یک وضعیت «درست» نیست؛ <b>عوض کردن وضعیت</b> است: هر <span class="num">60</span> تا <span class="num">90</span> دقیقه، <span class="num">5</span> دقیقه بایست و راه برو. همین عادت، قدم روزانه‌ات را هم از نزدیک صفر به سمت <span class="num">6,000</span> تا <span class="num">8,000</span> قدم می‌برد — قدم را تدریجی بالا ببر: یک هفته در سطح راحت بمان، بعد حدود <span class="num">10%</span> اضافه کن؛ درد کمر خط قرمز توقف است.</p>
+    <p style="margin-top:10px">مهم‌ترین عادت پوسچر نگه داشتن یک وضعیت «درست» نیست؛ <b>عوض کردن وضعیت</b> است: هر <span class="num">60</span> تا <span class="num">90</span> دقیقه، <span class="num">5</span> دقیقه بایست و راه برو. همین عادت قدم روزانه‌ات را هم به <span class="num">7,000</span> تا <span class="num">10,000</span> می‌رساند.</p>
   </section>
 
-  <!-- ===== PROGRESSION ===== -->
-  <section>
-    <h2>قوانین پیشرفت، RIR و دی‌لود</h2>
-    <div class="cols">
-      <div class="mini">
-        <h3>پیشرفت دوگانه (Double Progression)</h3>
-        <p>برای هر حرکت یک بازه تکرار داری. با وزنه‌ای شروع کن که کف بازه را با <span class="num">RIR</span> هدف بزنی؛ وزنه ثابت می‌ماند و جلسه به جلسه تکرار اضافه می‌کنی. وقتی در <b>همه</b> ست‌ها به سقف بازه رسیدی، جلسه بعد وزنه بالا می‌رود: بالاتنه <span class="num">+1.25</span> تا <span class="num">2.5 kg</span>، پایین‌تنه <span class="num">+2.5</span> تا <span class="num">5 kg</span>، حرکت‌های تک‌مفصلی و کابلی کوچک‌ترین صفحه (<span class="num">0.5</span> تا <span class="num">1.25 kg</span>) — و دوباره از کف بازه شروع می‌کنی. اگر در روز بد به کف بازه نرسیدی، وزنه را بالا نبر.</p>
-        <p><b>مثال واقعی</b> (پرس بالا سینه دمبل <span class="num">3×8-12</span>): هفته <span class="num">1</span>: <span class="num">26 kg × 10, 9, 8</span> ← هفته <span class="num">2</span>: <span class="num">× 11, 10, 9</span> ← هفته <span class="num">3</span>: <span class="num">× 12, 11, 10</span> ← هفته <span class="num">4</span>: <span class="num">× 12, 12, 12</span> ← هفته <span class="num">5</span>: <span class="num">28 kg × 8, 8, 7</span> و از نو.</p>
-      </div>
-      <div class="mini">
-        <h3>ثبت ست تاپ — از همین هفته</h3>
-        <p>«قدرتم بهتر شده» بدون عدد قابل قضاوت نیست. هر جلسه ست تاپ این‌ها را در بخش ثبت تمرین بنویس: پرس بالا سینه، لت پول‌دان، پرس پا یا بلت اسکوات، پارویی و نشر جانب — وزنه × تکرار. اگر این عددها بالا بروند و کمر ثابت بماند، برنامه در مسیر درست است. اگر ست تاپ یک حرکت <span class="num">2</span> جلسه پشت سر هم ایستاد، یک هفته بار و حجمش را ثابت نگه دار و بعد دوباره ارزیابی کن؛ به حرکت ایستاده ست اضافه نکن.</p>
-      </div>
-      <div class="mini">
-        <h3>دی‌لود — هفته <span class="num">6</span>، کم‌حجم نه تعطیل</h3>
-        <p>بعد از <span class="num">5</span> هفته سخت (حجم از <span class="num">80%</span> تا <span class="num">100%</span>)، هفته <span class="num">6</span> دی‌لود است: هر <span class="num">5</span> جلسه و همان حرکت‌ها سر جایشان، ولی ست‌ها <span class="num">40%</span> تا <span class="num">50%</span> کمتر (مثلاً <span class="num">4</span> ست می‌شود <span class="num">2</span> ست)، وزنه تقریباً ثابت یا <span class="num">10%</span> کمتر، و همه ست‌ها با <span class="num">RIR 3-4</span>. روز پنجشنبه هم نصف می‌شود. هفته کامل تعطیل نکن: پژوهش Coleman (2024) نشان داد یک هفته استراحت کامل رشد اضافه‌ای نداد و قدرت پایین‌تنه را هم کمتر کرد. دی‌لود «تقویت‌کننده رشد» نیست؛ مدیریت خستگی است — اگر عملکردت <span class="num">2</span> جلسه پشت سر هم افت کرد، کوفتگی ماندگار شد یا خوابت به هم ریخت، دی‌لود را زودتر بگیر و منتظر هفته <span class="num">6</span> نمان.</p>
-      </div>
-      <div class="mini">
-        <h3>گرم‌کردن</h3>
-        <p>قبل از اولین حرکت هر جلسه: <span class="num">10</span> دقیقه گرم‌کردن عمومی (دوچرخه یا پیاده‌روی تند) به‌علاوه <span class="num">2</span> ست پلکانی روی حرکت اول. این ست‌ها جزو حجم هفتگی حساب نمی‌شوند.</p>
-      </div>
-    </div>
-    <h3 style="margin-top:16px">بازه تکرار، RIR و استراحت بر اساس نوع حرکت</h3>
-    <p>رشد عضله در بازه بار حدود <span class="num">30%</span> تا <span class="num">85%</span> یک تکرار بیشینه (تقریباً <span class="num">5</span> تا <span class="num">30</span> تکرار) وقتی ست‌ها نزدیک ناتوانی باشند تقریباً برابر است (Schoenfeld 2021؛ Carvalho 2022)؛ پس بازه‌ها برای مفصل و تکنیک انتخاب شده‌اند، نه چون <span class="num">8</span> تا <span class="num">12</span> جادویی است.</p>
-    <table>
-      <tr><th>نوع حرکت</th><th>تکرار</th><th>RIR</th><th>استراحت</th></tr>
-      <tr><td>چندمفصلی دستگاهی (پرس پا، بلت/هک، پرس دستگاه، پارویی سینه‌تکیه)</td><td><span class="num">8-12</span> (پرس پا <span class="num">10-15</span>)</td><td><span class="num">2</span>؛ ست آخر <span class="num">1-2</span>، هرگز <span class="num">0</span></td><td><span class="num">2-3 min</span></td></tr>
-      <tr><td>چندمفصلی دمبل (پرس بالا سینه، بلغاری، RDL)</td><td><span class="num">6-12</span></td><td><span class="num">2-3</span>؛ ست آخر <span class="num">1-2</span>، روی RDL و بلغاری هرگز <span class="num">0</span></td><td><span class="num">2-3 min</span></td></tr>
-      <tr><td>ترپ‌بار ددلیفت (وقتی اضافه شد)</td><td><span class="num">6-10</span></td><td><span class="num">2-3</span> همیشه؛ هرگز تا ناتوانی و هرگز با کمر گرد</td><td><span class="num">3 min</span></td></tr>
-      <tr><td>کشش‌های عمودی و پارویی‌ها</td><td><span class="num">6-12</span></td><td><span class="num">1-2</span>؛ ست آخر <span class="num">0-1</span> فقط روی نسخه دستگاهی/کابلی</td><td><span class="num">90 s - 2 min</span></td></tr>
-      <tr><td>تک‌مفصلی (نشر جانب، جلو/پشت بازو، فلای، جلو/پشت پا، ساق)</td><td><span class="num">10-20</span> (نشر جانب <span class="num">12-20</span>، ساق <span class="num">10-15</span>)</td><td><span class="num">1-2</span>؛ <span class="num">0-1</span> فقط ست آخر</td><td><span class="num">60-90 s</span></td></tr>
-      <tr><td>شکم (اب‌ویل، پالوف)</td><td><span class="num">8-15</span></td><td><span class="num">1-2</span>؛ به‌هم‌ریختن فرم یعنی پایان ست</td><td><span class="num">60 s</span></td></tr>
-    </table>
-  </section>
-
-  <!-- ===== AVOID ===== -->
   <section>
     <h2>چه چیزهایی در این برنامه نیست — و چرا</h2>
     <ul>
-      <li><b>ناتوانی (<span class="num">RIR 0</span>) روی حرکت‌های سنگین و محوری:</b> برتری معناداری برای رشد ندارد (Grgic 2022؛ Refalo 2023) و دقیقاً همان‌جاست که کمر گرد می‌شود و فرم می‌ریزد.</li>
-      <li><b>گودمورنینگ، پارویی خم هالتر سنگین، درازنشست و کرانچ با وزنه، چرخش روسی با وزنه:</b> بازوی گشتاور بلند در خم‌شدن، نگه‌داشتن ایستای کمر زیر بار، و خم‌کردن مکرر ستون فقرات زیر بار — سازوکاری که در کارهای آزمایشگاهی McGill بیشترین پیوند را با فشار دیسک خلفی دارد. شکم این برنامه ضدکشش و ضدچرخش است.</li>
-      <li><b>پول‌دان و پرس پشت گردن:</b> هیچ برتری برای لت نسبت به پول‌دان از جلو ندارند (مرور روایی EMG، 2026) و فشار اضافه به گردن و شانه می‌آورند.</li>
-      <li><b>بیشتر از <span class="num">20</span> تا <span class="num">25</span> ست برای یک عضله در هفته، یا بیشتر از حدود <span class="num">11</span> ست در یک جلسه:</b> بازده نزولی تا صفر؛ وقتی نقاط ضعف تو روی <span class="num">13</span> تا <span class="num">19</span> ست‌اند، جوابِ بیشتر، پیشرفت و اجراست نه ست اضافه.</li>
-      <li><b>دنبال حجم سرشانه جلو رفتن</b> (فرانت ریز، شیب تند، پرس سرشانه سنگین اضافه): سرشانه جلو بهترین عضله توست و کار غیرمستقیم زیادی می‌گیرد؛ حجم اضافه‌اش ریکاوری بالای سینه و سرشانه جانبی را می‌دزدد و عدم تعادل V را بدتر می‌کند.</li>
-      <li><b>وزنه نمایشی و تکرار تقلبی:</b> نشر جانب با تاب و پرتاب، پارویی با پرتاب تنه، پایین‌آمدن از بارفیکس با پریدن — هرکدام کشش عضله هدف را با بار روی ستون فقرات یا شانه عوض می‌کند. ناتوانی فنی پایان هر ست است، روی همه حرکت‌ها.</li>
-      <li><b>دی‌لود ثابت «هر <span class="num">4</span> هفته هرچه شود» یا هفته کامل تعطیل:</b> هیچ پژوهشی نشان نداده دی‌لود برنامه‌ریزی‌شده رشد را بیشتر می‌کند؛ دی‌لود این برنامه روی نشانه‌های خستگی است و هفته <span class="num">6</span> فقط پیش‌فرض آن است.</li>
+      <li><b>اسکوات و ددلیفت هالتر — فعلاً:</b> به گفته خودت هنوز زود است. پا با هک، پرس پا، بلغاری و جلو پا و زنجیره پشتی با RDL دمبل، هیپ تراست، پشت پا نشسته و فیله مستقیم کامل ساخته می‌شود.</li>
+      <li><b>پیش‌خستگی و سوپرست هم‌عضله:</b> پژوهش روی تمرین‌کرده‌ها سودی نشان نداد و بار و تکرار حرکت اصلی را کم می‌کند.</li>
+      <li><b>دراپ‌ست و رست-پاز روی حرکت سنگین:</b> برتری رشدی ندارند و خستگی‌شان جلسه بعد را خراب می‌کند؛ فقط روی تک‌مفصلی و دستگاه، هفته‌ای یک بار برای هر عضله.</li>
+      <li><b>ناتوانی (<span class="num">RIR 0</span>) روی چندمفصلی:</b> تفاوت رشدش با <span class="num">RIR 1-3</span> ناچیز است (Robinson 2024).</li>
+      <li><b>دنبال سرشانه جلو رفتن</b> (فرانت ریز، شیب تند بالای <span class="num">45</span> درجه): بهترین عضله توست؛ حجم اضافه‌اش ریکاوری بالای سینه و سرشانه جانبی را می‌دزدد.</li>
+      <li><b>پول‌دان پشت گردن و دست خیلی باز:</b> برتری برای لت ندارند و بار را کم می‌کنند.</li>
+      <li><b>پایین‌آوردن خیلی آهسته (<span class="num">5</span> ثانیه به بالا) و صدها کرانچ روزانه:</b> اولی تکرار و بار را می‌کشد بدون سود اضافه؛ دومی شکم را مثل عضله تمرین نمی‌دهد.</li>
+      <li><b>هوازی سنگین و دویدن زیاد:</b> در حجم، خطرش خستگی پا و کم خوردن است؛ زون <span class="num">2</span> کم‌ضربه + قدم روزانه کافی است.</li>
     </ul>
   </section>
 
-  <!-- ===== 4 WEEK REVIEW ===== -->
   <section class="ok">
     <h2>بازبینی هر <span class="num">4</span> هفته — با <span class="num">3</span> عدد تصمیم بگیر</h2>
     <table>
       <tr><th>عدد</th><th>روش اندازه‌گیری</th><th>هدف</th></tr>
       <tr><td>روند وزن</td><td>وزن صبح ناشتا، میانگین <span class="num">7</span> روزه</td><td><span class="num">+0.15</span> تا <span class="num">0.25 kg</span> در هفته</td></tr>
-      <tr><td>دور کمر</td><td>روی ناف، صبح ناشتا، هفته‌ای <span class="num">1</span> بار، همیشه همان شرایط</td><td>ثابت تا حداکثر <span class="num">+0.5 cm</span> در ماه</td></tr>
-      <tr><td>قدرت ثبت‌شده</td><td>ست تاپ حرکت‌های اصلی</td><td>روند صعودی آرام</td></tr>
+      <tr><td>دور کمر</td><td>روی ناف، صبح ناشتا، هفته‌ای <span class="num">1</span> بار</td><td>ثابت تا حداکثر <span class="num">+0.5 cm</span> در ماه</td></tr>
+      <tr><td>قدرت ثبت‌شده</td><td>ست تاپ پرس بالا سینه، پول‌دان و هک در بخش ثبت</td><td>روند صعودی آرام</td></tr>
     </table>
     <ul style="margin-top:10px">
-      <li>هر سه در هدف‌اند → همین برنامه را ادامه بده.</li>
-      <li>وزن سریع‌تر از <span class="num">0.30 kg</span> در هفته بالا می‌رود یا کمر بیش از <span class="num">1 cm</span> در ماه زیاد شد → اول قدم و کالری را اصلاح کن (در صفحه رژیم)، برنامه تمرین عوض نمی‌شود.</li>
+      <li>هر سه در هدف‌اند → همین برنامه ادامه پیدا می‌کند و فقط ست اضافه تدریجی می‌آید.</li>
+      <li>وزن سریع‌تر از <span class="num">0.30 kg</span> در هفته بالا می‌رود یا کمر بیش از <span class="num">1 cm</span> در ماه زیاد شد → اول قدم و کالری اصلاح می‌شود (صفحه رژیم)، برنامه تمرین عوض نمی‌شود.</li>
+      <li>بازو بعد از این بلوک هم روی <span class="num">29 cm</span> ماند → بلوک بعدی حجم بازو بالاتر می‌رود.</li>
       <li>کمر به <span class="num">85 cm</span> رسید → آن‌وقت درباره مینی‌کات تصمیم می‌گیریم؛ الان نه.</li>
     </ul>
   </section>
 
-  <!-- ===== SOURCES ===== -->
   <section>
-    <h2>منابع</h2>
-    <p class="src">این ساختار از یک گزارش پژوهشی اختصاصی برای همین پروفایل (حجم‌گیری کنترل‌شده، تمرکز V، سابقه دیسک <span class="num">L4/L5</span>) چیده شده است. فرکانس و حجم: Schoenfeld, Ogborn &amp; Krieger (2016) — <a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">pubmed.ncbi.nlm.nih.gov/27102172</a> ؛ Schoenfeld, Grgic &amp; Krieger (2019) — <a href="https://pubmed.ncbi.nlm.nih.gov/30558493/">pubmed.ncbi.nlm.nih.gov/30558493</a> ؛ Pelland et al. (2026) — <a href="https://pubmed.ncbi.nlm.nih.gov/41343037/">pubmed.ncbi.nlm.nih.gov/41343037</a> ؛ رابطه دوز-پاسخ حجم Schoenfeld et al. (2017) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9302196/">pmc.ncbi.nlm.nih.gov/articles/PMC9302196</a> ؛ Baz-Valle et al. (2022) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/">pmc.ncbi.nlm.nih.gov/articles/PMC8884877</a>. انتخاب حرکت: مرور روایی EMG عضله لت (2026) — <a href="https://www.mdpi.com/2411-5142/11/3/315">mdpi.com/2411-5142/11/3/315</a> ؛ نشر جانب کابل در برابر دمبل، Larsen et al. (2025) — <a href="https://www.researchgate.net/publication/387157135_Dumbbell_versus_cable_lateral_raises_for_lateral_deltoid_hypertrophy_an_experimental_study">researchgate.net/publication/387157135</a>. ناتوانی و دی‌لود: Grgic et al. (2022) — <a href="https://pubmed.ncbi.nlm.nih.gov/33497853/">pubmed.ncbi.nlm.nih.gov/33497853</a> ؛ Coleman et al. (2024) — <a href="https://pubmed.ncbi.nlm.nih.gov/38274324/">pubmed.ncbi.nlm.nih.gov/38274324</a>. صادقانه بگوییم: هیچ پژوهش مستقیمی خودِ اسپلیت‌ها (بالاتنه/پایین‌تنه + روز نقاط ضعف در برابر بقیه) را با حجم برابر مقایسه نکرده است؛ این انتخاب از متاآنالیزهای فرکانس و حجم به‌علاوه منطق سقف ست هر جلسه آمده است و نقاط عطف حجمی هر فرد هم از روی عملکرد ثبت‌شده خودش تنظیم می‌شود، نه از روی جدول. این صفحه اطلاعات عمومی آموزشی است، نه نسخه پزشکی.</p>
+    <h2>منابع تحقیق</h2>
+    <p class="src">تکنیک‌ها: متاآنالیز سیستم‌های پیشرفته — <a href="https://www.mdpi.com/2411-5142/11/1/80">mdpi.com/2411-5142/11/1/80</a> ؛ سوپرست‌ها، Burke و همکاران — <a href="https://www.strongerbyscience.com/supersets-research/">strongerbyscience.com/supersets-research</a> ؛ تکرار نیمه در کشش — <a href="https://journal.iusca.org/index.php/Journal/article/download/182/250/5033">journal.iusca.org</a> ؛ تمپو — <a href="https://pubmed.ncbi.nlm.nih.gov/42709703/">pubmed.ncbi.nlm.nih.gov/42709703</a>. حجم و شدت: Pelland و همکاران — <a href="https://pubmed.ncbi.nlm.nih.gov/41343037/">pubmed.ncbi.nlm.nih.gov/41343037</a> ؛ Robinson و همکاران (RIR) — <a href="https://pubmed.ncbi.nlm.nih.gov/38970765/">pubmed.ncbi.nlm.nih.gov/38970765</a>. انتخاب حرکت: پشت پا نشسته، Maeo و همکاران — <a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">pubmed.ncbi.nlm.nih.gov/33009197</a> ؛ نشر جانب کابل در برابر دمبل — <a href="https://www.ironledger.app/blog/cable-vs-dumbbell-lateral-raise">ironledger.app</a> ؛ پشت بازو بالای سر — <a href="https://supp.science/training/exercises/triceps-pushdown/">supp.science</a>. هوازی هم‌زمان با وزنه: Schumann و همکاران — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/">pmc.ncbi.nlm.nih.gov/articles/PMC8891239</a>. صادقانه: برای ست تاپ+بک‌آف، مکث در کشش و زمان‌بندی دقیق دی‌لود پژوهش مستقیم نیست و این بخش‌ها استنتاج از شواهد نزدیک‌اند؛ ادعاهای ناحیه‌ای (بالای سینه، پهنای لت) بیشتر بر EMG و پژوهش‌های کوچک تکیه دارند. حجم نهایی هر عضله از روی عملکرد ثبت‌شده خودت تنظیم می‌شود — همان عددها سند برنامه‌اند.</p>
   </section>
 
   <p class="foot">برنامه غذایی در صفحه‌ای جداگانه است؛ این صفحه فقط تمرین است.</p>
-
 </div>
 <script>
 (function(){
@@ -690,56 +455,56 @@
 
   var PROGRAM = [
     { id:"ua", label:"بالاتنه A", sub:"شنبه", exercises:[
-      { id:"ua1", name:"پرس بالا سینه دمبل، شیب 30 درجه", sets:4, scheme:"4×6-10", rir:"RIR 1-2" },
-      { id:"ua2", name:"پرس سینه تخت دستگاه", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
-      { id:"ua3", name:"لت پول‌دان از جلو، دست متوسط یا خنثی", sets:4, scheme:"4×8-12", rir:"RIR 1-2" },
-      { id:"ua4", name:"پارویی تی‌بار سینه‌تکیه", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
+      { id:"ua10", name:"پرس بالا سینه اسمیت یا هالتر، شیب دقیقاً 30 درجه", sets:3, scheme:"1×5-8 + 2×8-10", rir:"RIR 1-2" },
+      { id:"ua3", name:"لت پول‌دان از جلو، دست پرونیت", sets:3, scheme:"1×6-10 + 2×10-12", rir:"RIR 1-2" },
+      { id:"ua12", name:"پارویی سینه‌تکیه، آرنج چسبیده", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
+      { id:"ua11", name:"فلای کابل پایین به بالا", sets:2, scheme:"2×12-15", rir:"RIR 1-2" },
       { id:"ua5", name:"نشر جانب کابل", sets:4, scheme:"4×12-20", rir:"RIR 1-2" },
-      { id:"ua6", name:"فیس پول", sets:2, scheme:"2×15-20", rir:"RIR 1-2" },
-      { id:"ua7", name:"جلو بازو کابل", sets:2, scheme:"2×10-15", rir:"RIR 1-2" },
-      { id:"ua8", name:"پشت بازو طناب (پوش‌دان)", sets:2, scheme:"2×10-15", rir:"RIR 1-2" }
+      { id:"ua13", name:"پشت بازو بالای سر کابل (سوپرست با جلو بازو)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"ua7", name:"جلو بازو دمبل شیب‌دار (سوپرست با پشت بازو)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" }
     ]},
     { id:"la", label:"پایین‌تنه A", sub:"یکشنبه", exercises:[
-      { id:"la1", name:"بلت اسکوات (یا هک اسکوات)", sets:4, scheme:"4×8-12", rir:"RIR 1-2" },
-      { id:"la2", name:"پرس پا 45 درجه، پا وسط صفحه", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
-      { id:"la3", name:"جلو پا دستگاه", sets:2, scheme:"2×12-15", rir:"RIR 1-2" },
-      { id:"la4", name:"ددلیفت رومانیایی دمبل تا وسط ساق", sets:3, scheme:"3×8-12", rir:"RIR 2" },
-      { id:"la5", name:"پشت پا نشسته", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
-      { id:"la6", name:"ساق ایستاده", sets:4, scheme:"4×10-15", rir:"RIR 1-2" },
-      { id:"la7", name:"اب‌ویل (رول‌اوت شکم)", sets:3, scheme:"3×8-12", rir:"RIR 1-2" }
+      { id:"la1", name:"هک اسکوات عمیق", sets:3, scheme:"1×6-10 + 2×10-15", rir:"RIR 1-2" },
+      { id:"la4", name:"ددلیفت رومانیایی دمبل", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
+      { id:"la3", name:"جلو پا دستگاه (سوپرست با پشت پا)", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
+      { id:"la5", name:"پشت پا نشسته (سوپرست با جلو پا)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"la7", name:"اکستنشن کمر 45 درجه (فیله کمر)", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
+      { id:"la6", name:"ساق ایستاده", sets:3, scheme:"3×8-15", rir:"RIR 1-2" },
+      { id:"la8", name:"کرانچ کابل زانوزده (شکم کوتاه)", sets:2, scheme:"2×8-15", rir:"RIR 1-2" }
+    ]},
+    { id:"ca", label:"هوازی + شکم", sub:"دوشنبه", exercises:[
+      { id:"ca2", name:"کرانچ کابل زانوزده", sets:4, scheme:"4×8-15", rir:"RIR 1-2" },
+      { id:"ca3", name:"بالا آوردن زانو/پا آویزان با چرخش لگن", sets:3, scheme:"3×8-15", rir:"RIR 1-2" },
+      { id:"ca5", name:"پالوف پرس (هر طرف جدا)", sets:2, scheme:"2×12 هر طرف", rir:"RIR 1-2" },
+      { id:"ca1", name:"هوازی زون 2 تردمیل شیب‌دار (وزنه = درصد شیب، تکرار = دقیقه)", sets:1, scheme:"1×25-40 min", rir:"شیب 10-15%" }
     ]},
     { id:"ub", label:"بالاتنه B", sub:"سه‌شنبه", exercises:[
-      { id:"ub1", name:"پرس سرشانه دمبل نشسته", sets:3, scheme:"3×6-10", rir:"RIR 2" },
-      { id:"ub2", name:"پرس بالا سینه دمبل، شیب 30 درجه", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
-      { id:"ub3", name:"پرس سینه تخت دستگاه", sets:2, scheme:"2×8-12", rir:"RIR 1-2" },
-      { id:"ub4", name:"فلای کابل پایین به بالا", sets:2, scheme:"2×12-15", rir:"RIR 1-2" },
-      { id:"ub5", name:"لت پول‌دان یا بارفیکس دست خنثی", sets:3, scheme:"3×6-10", rir:"RIR 1-2" },
-      { id:"ub6", name:"پارویی کابل نشسته، دست جمع", sets:3, scheme:"3×10-12", rir:"RIR 1-2" },
-      { id:"ub7", name:"نشر جانب دمبل نشسته", sets:4, scheme:"4×12-20", rir:"RIR 1-2" },
-      { id:"ub8", name:"فلای معکوس دستگاه (ریورس پک دک)", sets:2, scheme:"2×12-20", rir:"RIR 1-2" },
-      { id:"ub9", name:"جلو بازو کابل", sets:2, scheme:"2×10-15", rir:"RIR 1-2" },
-      { id:"ub10", name:"پشت بازو طناب (پوش‌دان)", sets:2, scheme:"2×10-15", rir:"RIR 1-2" }
+      { id:"ub2", name:"پرس بالا سینه دمبل، شیب دقیقاً 30 درجه", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
+      { id:"ub5", name:"بارفیکس/چین‌آپ یا لت پول‌دان دست خنثی", sets:3, scheme:"3×6-12", rir:"RIR 1-2" },
+      { id:"ub6", name:"پارویی کابل نشسته یا سینه‌تکیه، آرنج 45-60 درجه", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"ub12", name:"فلای کابل پایین به بالا", sets:3, scheme:"3×12-15", rir:"RIR 1-2" },
+      { id:"ub7", name:"نشر جانب دمبل یا دستگاه", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
+      { id:"ub13", name:"پشت بازو پوش‌دان (سوپرست با لاری)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"ub14", name:"جلو بازو لاری (سوپرست با پوش‌دان)", sets:3, scheme:"3×8-12", rir:"RIR 1-2" }
     ]},
     { id:"lb", label:"پایین‌تنه B", sub:"چهارشنبه", exercises:[
       { id:"lb1", name:"اسکوات بلغاری دمبل", sets:3, scheme:"3×8-12 هر پا", rir:"RIR 1-2" },
-      { id:"lb2", name:"پرس پا، پا بالا (یا هک اسکوات)", sets:2, scheme:"2×10-12", rir:"RIR 1-2" },
-      { id:"lb3", name:"جلو پا دستگاه", sets:2, scheme:"2×12-15", rir:"RIR 1-2" },
-      { id:"lb4", name:"ترپ‌بار ددلیفت دسته‌بلند (یا هیپ تراست)", sets:3, scheme:"3×6-10", rir:"RIR 2-3" },
-      { id:"lb5", name:"پشت پا نشسته", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
-      { id:"lb6", name:"هیپ تراست هالتر", sets:3, scheme:"3×8-12", rir:"RIR 1-2" },
-      { id:"lb7", name:"ساق نشسته", sets:4, scheme:"4×12-15", rir:"RIR 1-2" },
-      { id:"lb8", name:"پالوف پرس", sets:3, scheme:"3×10-12 هر طرف", rir:"RIR 1-2" }
+      { id:"lb2", name:"پرس پا عمیق، پا پایین-متوسط", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"lb6", name:"هیپ تراست هالتر یا دستگاه", sets:3, scheme:"3×8-15", rir:"RIR 1-2" },
+      { id:"lb5", name:"پشت پا نشسته (سوپرست با جلو پا)", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
+      { id:"lb3", name:"جلو پا دستگاه (ست آخر رست-پاز)", sets:2, scheme:"2×12-20", rir:"RIR 1-2" },
+      { id:"lb11", name:"اکستنشن کمر 45 درجه (فیله کمر)", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
+      { id:"lb7", name:"ساق نشسته", sets:3, scheme:"3×12-20", rir:"RIR 1-2" }
     ]},
     { id:"wp", label:"نقاط ضعف", sub:"پنجشنبه", exercises:[
-      { id:"wp1", name:"پرس بالا سینه دمبل، شیب 30 درجه", sets:2, scheme:"2×8-12", rir:"RIR 1-2" },
-      { id:"wp2", name:"فلای کابل بالا سینه، پایین به بالا", sets:2, scheme:"2×12-15", rir:"RIR 1-2" },
-      { id:"wp3", name:"لت پول‌دان تک‌دست زانوزده", sets:3, scheme:"3×10-12", rir:"RIR 1-2" },
-      { id:"wp4", name:"پول‌دان دست صاف (استریت‌آرم)", sets:3, scheme:"3×12-15", rir:"RIR 1-2" },
-      { id:"wp5", name:"نشر جانب کابل، تکیه به بیرون", sets:3, scheme:"3×12-20", rir:"RIR 1-2" },
-      { id:"wp6", name:"نشر جانب دمبل نشسته", sets:2, scheme:"2×12-20", rir:"RIR 1-2" },
-      { id:"wp7", name:"فیس پول", sets:2, scheme:"2×15-20", rir:"RIR 1-2" },
-      { id:"wp8", name:"جلو بازو دمبل شیب‌دار (اینکلاین کرل)", sets:2, scheme:"2×10-15", rir:"RIR 1-2" },
-      { id:"wp9", name:"پشت بازو طناب (پوش‌دان)", sets:2, scheme:"2×10-15", rir:"RIR 1-2" }
+      { id:"wp5", name:"نشر جانب کابل — مایو-رپس (ست فعال‌سازی + مینی‌ست‌ها)", sets:4, scheme:"12-20 + 3×3-5", rir:"RIR 0-1" },
+      { id:"wp10", name:"پرس بالا سینه دستگاه شیب‌دار یا فلای کابل شیب‌دار", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"wp4", name:"پول‌دان دست صاف یا لت تک‌دست زانوزده", sets:3, scheme:"3×12-15", rir:"RIR 1-2" },
+      { id:"wp11", name:"پشت بازو بالای سر کابل (سوپرست با جلو بازو)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"wp12", name:"جلو بازو بایزین کابل یا شیب‌دار دمبل (سوپرست)", sets:3, scheme:"3×10-15", rir:"RIR 1-2" },
+      { id:"wp8", name:"جلو بازو چکشی دمبل (سوپرست با پوش‌دان)", sets:2, scheme:"2×10-15", rir:"RIR 1-2" },
+      { id:"wp9", name:"پشت بازو پوش‌دان — فینیشر دراپ‌ست", sets:2, scheme:"2×10-15 + drop", rir:"RIR 0-1" },
+      { id:"wp13", name:"فلای معکوس کابل (سرشانه پشتی)", sets:3, scheme:"3×15-20", rir:"RIR 1-2" }
     ]}
   ];
 
@@ -752,16 +517,12 @@
     try{ var raw = localStorage.getItem(LS_KEY); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
     catch(e){ return []; }
   }
-  function storeSessions(arr){
-    try{ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }catch(e){}
-  }
+  function storeSessions(arr){ try{ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }catch(e){} }
   function loadDrafts(){
     try{ var raw = localStorage.getItem(DRAFT_KEY); var o = raw ? JSON.parse(raw) : {}; return (o && typeof o==="object") ? o : {}; }
     catch(e){ return {}; }
   }
-  function storeDrafts(o){
-    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(o)); }catch(e){}
-  }
+  function storeDrafts(o){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(o)); }catch(e){} }
   function blankSet(){ return { w:"", r:"", rir:"", done:false }; }
   function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
   function fmt(n){ return (Math.round(n*10)/10).toString(); }
@@ -783,8 +544,7 @@
     return null;
   }
   function sessionsForExercise(exId){
-    var out=[];
-    var all = loadSessions();
+    var out=[]; var all = loadSessions();
     for(var i=0;i<all.length;i++){
       var e = findExerciseEntry(all[i], exId);
       if(e && e.sets.some(setFilled)) out.push({ date: all[i].date, sets: e.sets });
@@ -795,10 +555,8 @@
 
   var currentDayId = PROGRAM[0].id;
   var drafts = loadDrafts();
-  var current = null; // { exId: [sets] }
-
+  var current = null;
   function dayById(id){ for(var i=0;i<PROGRAM.length;i++) if(PROGRAM[i].id===id) return PROGRAM[i]; return PROGRAM[0]; }
-
   function initCurrent(){
     var day = dayById(currentDayId);
     var saved = drafts[currentDayId];
@@ -815,12 +573,10 @@
   var exEl = document.getElementById("logExercises");
   var statusEl = document.getElementById("logStatus");
   document.getElementById("logToday").textContent = todayStr();
-
   function showStatus(msg, ok){
     statusEl.textContent = msg;
     statusEl.className = "log-status show " + (ok ? "ok" : "err");
   }
-
   function renderDays(){
     daysEl.innerHTML = "";
     PROGRAM.forEach(function(day){
@@ -832,41 +588,30 @@
       b.appendChild(small);
       b.appendChild(document.createTextNode(day.label));
       b.addEventListener("click", function(){
-        persistDraft();
-        currentDayId = day.id;
-        initCurrent();
-        renderDays();
-        renderExercises();
+        persistDraft(); currentDayId = day.id; initCurrent(); renderDays(); renderExercises();
       });
       daysEl.appendChild(b);
     });
   }
-
   function renderExercises(){
     var day = dayById(currentDayId);
     exEl.innerHTML = "";
     day.exercises.forEach(function(ex){
-      var card = document.createElement("div");
-      card.className = "log-ex";
-
-      var head = document.createElement("div");
-      head.className = "log-ex-head";
+      var card = document.createElement("div"); card.className = "log-ex";
+      var head = document.createElement("div"); head.className = "log-ex-head";
       var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = ex.name;
       var sch = document.createElement("span"); sch.className = "sch num"; sch.textContent = ex.scheme + " · " + ex.rir;
-      head.appendChild(nm); head.appendChild(sch);
-      card.appendChild(head);
+      head.appendChild(nm); head.appendChild(sch); card.appendChild(head);
 
       var hist = sessionsForExercise(ex.id);
-      var lastEl = document.createElement("p");
-      lastEl.className = "log-last";
+      var lastEl = document.createElement("p"); lastEl.className = "log-last";
       if(hist.length){
         var t = topSet(hist[0].sets);
         if(t) lastEl.innerHTML = "دفعه قبل (<span class='num'>" + hist[0].date + "</span>): بهترین ست <span class='num'>" + fmt(num(t.w)) + " kg × " + fmt(num(t.r)) + "</span> — همه ست‌ها: <span class='num'>" + setsSummary(hist[0].sets) + "</span>";
       }
       card.appendChild(lastEl);
 
-      var shead = document.createElement("div");
-      shead.className = "set-head";
+      var shead = document.createElement("div"); shead.className = "set-head";
       ["ست","وزنه kg","تکرار","RIR","تمام"].forEach(function(t){ var s=document.createElement("span"); s.textContent=t; shead.appendChild(s); });
       card.appendChild(shead);
 
@@ -880,10 +625,7 @@
           row.appendChild(sn);
           [["w","decimal"],["r","numeric"],["rir","decimal"]].forEach(function(f){
             var inp = document.createElement("input");
-            inp.type = "text";
-            inp.inputMode = f[1];
-            inp.autocomplete = "off";
-            inp.value = s[f[0]];
+            inp.type = "text"; inp.inputMode = f[1]; inp.autocomplete = "off"; inp.value = s[f[0]];
             inp.setAttribute("aria-label", f[0]==="w" ? "وزنه ست " + (idx+1) : (f[0]==="r" ? "تکرار ست " + (idx+1) : "RIR ست " + (idx+1)));
             inp.addEventListener("input", function(){
               s[f[0]] = inp.value.replace(/[^0-9.]/g,"");
@@ -893,9 +635,7 @@
             row.appendChild(inp);
           });
           var db = document.createElement("button");
-          db.type = "button";
-          db.className = "done-btn" + (s.done ? " on" : "");
-          db.textContent = "✓";
+          db.type = "button"; db.className = "done-btn" + (s.done ? " on" : ""); db.textContent = "✓";
           db.setAttribute("aria-label", "علامت تمام شدن ست " + (idx+1));
           db.addEventListener("click", function(){
             s.done = !s.done;
@@ -903,15 +643,12 @@
             db.className = "done-btn" + (s.done ? " on" : "");
             persistDraft();
           });
-          row.appendChild(db);
-          setsWrap.appendChild(row);
+          row.appendChild(db); setsWrap.appendChild(row);
         });
       }
-      renderSets();
-      card.appendChild(setsWrap);
+      renderSets(); card.appendChild(setsWrap);
 
-      var actions = document.createElement("div");
-      actions.className = "log-ex-actions";
+      var actions = document.createElement("div"); actions.className = "log-ex-actions";
       var addBtn = document.createElement("button");
       addBtn.type = "button"; addBtn.className = "mini-btn"; addBtn.textContent = "+ ست اضافه";
       addBtn.addEventListener("click", function(){ current[ex.id].push(blankSet()); persistDraft(); renderSets(); });
@@ -923,12 +660,10 @@
       actions.appendChild(addBtn); actions.appendChild(delBtn); actions.appendChild(histBtn);
       card.appendChild(actions);
 
-      var panel = document.createElement("div");
-      panel.className = "hist-panel";
+      var panel = document.createElement("div"); panel.className = "hist-panel";
       if(hist.length){
         hist.slice(0,5).forEach(function(h){
-          var r = document.createElement("div");
-          r.className = "hrow";
+          var r = document.createElement("div"); r.className = "hrow";
           var t2 = topSet(h.sets);
           r.innerHTML = "<span class='num'>" + h.date + "</span> — بهترین ست: <b class='num'>" + (t2 ? fmt(num(t2.w)) + " kg × " + fmt(num(t2.r)) : "—") + "</b> · حجم: <span class='num'>" + fmt(volume(h.sets)) + " kg</span><br><span class='num'>" + setsSummary(h.sets) + "</span>";
           panel.appendChild(r);
@@ -940,22 +675,20 @@
       }
       histBtn.addEventListener("click", function(){ panel.className = panel.className.indexOf("open")>=0 ? "hist-panel" : "hist-panel open"; });
       card.appendChild(panel);
-
       exEl.appendChild(card);
     });
   }
-
   function renderSessionsList(){
     var wrap = document.getElementById("logSessions");
     var all = loadSessions().slice().sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
     wrap.innerHTML = "";
     if(!all.length){
-      var p = document.createElement("p"); p.className = "log-empty"; p.textContent = "هنوز جلسه‌ای ذخیره نشده است. اولین جلسه‌ات را که ثبت و ذخیره کنی، اینجا می‌آید.";
+      var p = document.createElement("p"); p.className = "log-empty";
+      p.textContent = "هنوز جلسه‌ای ذخیره نشده است. اولین جلسه‌ات را که ثبت و ذخیره کنی، اینجا می‌آید.";
       wrap.appendChild(p); return;
     }
     all.slice(0,20).forEach(function(sess){
-      var item = document.createElement("div");
-      item.className = "sess-item";
+      var item = document.createElement("div"); item.className = "sess-item";
       var info = document.createElement("span");
       var doneCount = 0;
       sess.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(setFilled(s)) doneCount++; }); });
@@ -964,12 +697,10 @@
       del.type = "button"; del.className = "del"; del.textContent = "حذف";
       del.addEventListener("click", function(){
         var arr = loadSessions().filter(function(x){ return x.id !== sess.id; });
-        storeSessions(arr);
-        renderSessionsList(); renderExercises();
+        storeSessions(arr); renderSessionsList(); renderExercises();
         showStatus("جلسه " + sess.date + " حذف شد.", true);
       });
-      item.appendChild(info); item.appendChild(del);
-      wrap.appendChild(item);
+      item.appendChild(info); item.appendChild(del); wrap.appendChild(item);
     });
   }
 
@@ -983,21 +714,11 @@
       if(sets.length) exs.push({ id: ex.id, name: ex.name, scheme: ex.scheme, rir: ex.rir, sets: sets });
     });
     if(!exs.length){ showStatus("هنوز هیچ ستی وارد نکرده‌ای؛ اول وزنه و تکرار حداقل یک ست را بنویس.", false); return; }
-    var sess = {
-      id: "s" + Date.now().toString(36),
-      date: todayStr(),
-      dayId: day.id,
-      dayLabel: day.sub + " — " + day.label,
-      exercises: exs
-    };
-    var all = loadSessions();
-    all.push(sess);
-    storeSessions(all);
-    delete drafts[currentDayId];
-    storeDrafts(drafts);
-    initCurrent();
-    renderExercises();
-    renderSessionsList();
+    var sess = { id: "s" + Date.now().toString(36), date: todayStr(), dayId: day.id,
+      dayLabel: day.sub + " — " + day.label, exercises: exs };
+    var all = loadSessions(); all.push(sess); storeSessions(all);
+    delete drafts[currentDayId]; storeDrafts(drafts);
+    initCurrent(); renderExercises(); renderSessionsList();
     showStatus("جلسه امروز (" + sess.date + ") ذخیره شد. دفعه بعد که همین روز را انتخاب کنی، عددهای امروزت کنار هر حرکت می‌آید.", true);
     window.scrollTo({ top: document.getElementById("workout-log").offsetTop, behavior: "smooth" });
   });
@@ -1009,11 +730,8 @@
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
-    a.href = url;
-    a.download = "moka-workout-log-" + todayStr() + ".json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = "moka-workout-log-" + todayStr() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     showStatus("بک‌آپ دانلود شد: " + all.length + " جلسه داخل فایل است.", true);
   });
@@ -1033,7 +751,6 @@
     });
     return lines.join("\n");
   }
-
   document.getElementById("logCopyBtn").addEventListener("click", function(){
     var txt = buildSummary();
     if(!txt){ showStatus("هنوز جلسه‌ای ذخیره نشده که خلاصه بسازی.", false); return; }
@@ -1066,22 +783,15 @@
         var valid = incoming.filter(function(s){
           return s && typeof s.date === "string" && Array.isArray(s.exercises);
         }).map(function(s){
-          return {
-            id: s.id || ("s" + Math.random().toString(36).slice(2,10)),
-            date: s.date,
-            dayId: s.dayId || "",
-            dayLabel: s.dayLabel || "",
-            exercises: s.exercises
-          };
+          return { id: s.id || ("s" + Math.random().toString(36).slice(2,10)),
+            date: s.date, dayId: s.dayId || "", dayLabel: s.dayLabel || "", exercises: s.exercises };
         });
         if(!valid.length) throw new Error("empty");
-        var all = loadSessions();
-        var ids = {};
+        var all = loadSessions(); var ids = {};
         all.forEach(function(s){ ids[s.id] = true; });
         var added = 0;
         valid.forEach(function(s){ if(!ids[s.id]){ all.push(s); ids[s.id] = true; added++; } });
-        storeSessions(all);
-        renderSessionsList(); renderExercises();
+        storeSessions(all); renderSessionsList(); renderExercises();
         showStatus("بازیابی انجام شد: " + added + " جلسه جدید به سابقه اضافه شد (جلسه‌های تکراری دوباره اضافه نشدند).", true);
       }catch(e){
         showStatus("این فایل بک‌آپ معتبر نیست؛ همان فایلی را انتخاب کن که با دکمه دانلود بک‌آپ گرفته بودی.", false);
@@ -1090,10 +800,7 @@
     reader.readAsText(file);
   });
 
-  initCurrent();
-  renderDays();
-  renderExercises();
-  renderSessionsList();
+  initCurrent(); renderDays(); renderExercises(); renderSessionsList();
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
